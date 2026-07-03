@@ -1,0 +1,275 @@
+/* ============================================
+   EFFELIX AI INNOVATIONS - TYPOGRAPHY SYSTEM
+   Premium typography with refined hierarchy
+   ============================================ */
+
+:root {
+  /* ==========================================
+     FONT FAMILIES
+     ========================================== */
+  --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Monaco', 'Consolas', monospace;
+
+  /* ==========================================
+     FONT WEIGHTS
+     ========================================== */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+
+  /* ==========================================
+     TYPOGRAPHY SCALE
+     Modular scale: 1.25 (major third)
+     Optimized for readability and hierarchy
+     ========================================== */
+
+  /* Hero Display - Largest headlines, marketing */
+  --text-hero-display-size: clamp(3.75rem, 10vw, 7rem);
+  --text-hero-display-line-height: 1.05;
+  --text-hero-display-letter-spacing: -0.04em;
+  --text-hero-display-weight: var(--font-weight-extrabold);
+  --text-hero-display-max-width: 900px;
+
+  /* Display - Section headlines */
+  --text-display-size: clamp(3rem, 7vw, 5rem);
+  --text-display-line-height: 1.1;
+  --text-display-letter-spacing: -0.03em;
+  --text-display-weight: var(--font-weight-extrabold);
+  --text-display-max-width: 800px;
+
+  /* H1 - Page titles */
+  --text-h1-size: clamp(2.25rem, 5vw, 3.5rem);
+  --text-h1-line-height: 1.15;
+  --text-h1-letter-spacing: -0.025em;
+  --text-h1-weight: var(--font-weight-bold);
+  --text-h1-max-width: 700px;
+  --text-h1-margin-bottom: var(--space-6);
+
+  /* H2 - Section titles */
+  --text-h2-size: clamp(1.875rem, 4vw, 2.75rem);
+  --text-h2-line-height: 1.2;
+  --text-h2-letter-spacing: -0.02em;
+  --text-h2-weight: var(--font-weight-bold);
+  --text-h2-max-width: 650px;
+  --text-h2-margin-bottom: var(--space-5);
+
+  /* H3 - Subsection titles */
+  --text-h3-size: clamp(1.5rem, 3vw, 2rem);
+  --text-h3-line-height: 1.25;
+  --text-h3-letter-spacing: -0.015em;
+  --text-h3-weight: var(--font-weight-semibold);
+  --text-h3-max-width: 600px;
+  --text-h3-margin-bottom: var(--space-4);
+
+  /* H4 - Card titles */
+  --text-h4-size: 1.25rem;
+  --text-h4-line-height: 1.4;
+  --text-h4-letter-spacing: -0.01em;
+  --text-h4-weight: var(--font-weight-semibold);
+  --text-h4-max-width: 500px;
+  --text-h4-margin-bottom: var(--space-3);
+
+  /* Body Large - Lead paragraphs, introductions */
+  --text-body-large-size: 1.25rem;
+  --text-body-large-line-height: 1.6;
+  --text-body-large-letter-spacing: -0.005em;
+  --text-body-large-weight: var(--font-weight-normal);
+  --text-body-large-max-width: 700px;
+
+  /* Body - Default text */
+  --text-body-size: 1rem;
+  --text-body-line-height: 1.65;
+  --text-body-letter-spacing: 0;
+  --text-body-weight: var(--font-weight-normal);
+  --text-body-max-width: 65ch;  /* Optimal reading length */
+
+  /* Small - Secondary text, captions */
+  --text-small-size: 0.875rem;
+  --text-small-line-height: 1.5;
+  --text-small-letter-spacing: 0;
+  --text-small-weight: var(--font-weight-normal);
+  --text-small-max-width: 50ch;
+
+  /* Caption - Labels, metadata, timestamps */
+  --text-caption-size: 0.75rem;
+  --text-caption-line-height: 1.4;
+  --text-caption-letter-spacing: 0.025em;
+  --text-caption-weight: var(--font-weight-medium);
+  --text-caption-max-width: 40ch;
+
+  /* ==========================================
+     PARAGRAPH SPACING
+     ========================================== */
+  --paragraph-spacing: var(--space-5);
+  --paragraph-spacing-mobile: var(--space-4);
+
+  /* ==========================================
+     RESPONSIVE TYPOGRAPHY
+     ========================================== */
+  --text-hero-display-size-mobile: 2.5rem;
+  --text-display-size-mobile: 2rem;
+  --text-h1-size-mobile: 1.75rem;
+  --text-h2-size-mobile: 1.5rem;
+  --text-h3-size-mobile: 1.25rem;
+  --text-body-large-size-mobile: 1.125rem;
+}
+
+/* ==========================================
+   TYPOGRAPHY UTILITY CLASSES
+   ========================================== */
+.text-hero-display {
+  font-family: var(--font-heading);
+  font-size: var(--text-hero-display-size);
+  font-weight: var(--text-hero-display-weight);
+  line-height: var(--text-hero-display-line-height);
+  letter-spacing: var(--text-hero-display-letter-spacing);
+  max-width: var(--text-hero-display-max-width);
+}
+
+.text-display {
+  font-family: var(--font-heading);
+  font-size: var(--text-display-size);
+  font-weight: var(--text-display-weight);
+  line-height: var(--text-display-line-height);
+  letter-spacing: var(--text-display-letter-spacing);
+  max-width: var(--text-display-max-width);
+}
+
+.text-h1 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h1-size);
+  font-weight: var(--text-h1-weight);
+  line-height: var(--text-h1-line-height);
+  letter-spacing: var(--text-h1-letter-spacing);
+  max-width: var(--text-h1-max-width);
+  margin-bottom: var(--text-h1-margin-bottom);
+}
+
+.text-h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h2-size);
+  font-weight: var(--text-h2-weight);
+  line-height: var(--text-h2-line-height);
+  letter-spacing: var(--text-h2-letter-spacing);
+  max-width: var(--text-h2-max-width);
+  margin-bottom: var(--text-h2-margin-bottom);
+}
+
+.text-h3 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3-size);
+  font-weight: var(--text-h3-weight);
+  line-height: var(--text-h3-line-height);
+  letter-spacing: var(--text-h3-letter-spacing);
+  max-width: var(--text-h3-max-width);
+  margin-bottom: var(--text-h3-margin-bottom);
+}
+
+.text-h4 {
+  font-family: var(--font-heading);
+  font-size: var(--text-h4-size);
+  font-weight: var(--text-h4-weight);
+  line-height: var(--text-h4-line-height);
+  letter-spacing: var(--text-h4-letter-spacing);
+  max-width: var(--text-h4-max-width);
+  margin-bottom: var(--text-h4-margin-bottom);
+}
+
+.text-body-large {
+  font-family: var(--font-body);
+  font-size: var(--text-body-large-size);
+  font-weight: var(--text-body-large-weight);
+  line-height: var(--text-body-large-line-height);
+  letter-spacing: var(--text-body-large-letter-spacing);
+  max-width: var(--text-body-large-max-width);
+}
+
+.text-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  font-weight: var(--text-body-weight);
+  line-height: var(--text-body-line-height);
+  letter-spacing: var(--text-body-letter-spacing);
+  max-width: var(--text-body-max-width);
+}
+
+.text-small {
+  font-family: var(--font-body);
+  font-size: var(--text-small-size);
+  font-weight: var(--text-small-weight);
+  line-height: var(--text-small-line-height);
+  letter-spacing: var(--text-small-letter-spacing);
+  max-width: var(--text-small-max-width);
+}
+
+.text-caption {
+  font-family: var(--font-body);
+  font-size: var(--text-caption-size);
+  font-weight: var(--text-caption-weight);
+  line-height: var(--text-caption-line-height);
+  letter-spacing: var(--text-caption-letter-spacing);
+  max-width: var(--text-caption-max-width);
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-small-size);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--text-small-line-height);
+  letter-spacing: 0;
+}
+
+/* ==========================================
+   PARAGRAPH SPACING
+   ========================================== */
+p {
+  margin-bottom: var(--paragraph-spacing);
+  max-width: var(--text-body-max-width);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   FONT LOADING
+   ========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ==========================================
+   TYPOGRAPHY USAGE RULES
+   ========================================== */
+
+/*
+  HIERARCHY RULES:
+  1. Hero Display: Only for main hero headline (one per page)
+  2. Display: Major section headlines
+  3. H1: Page titles (one per page)
+  4. H2: Major sections (2-4 per page)
+  5. H3: Subsection titles
+  6. H4: Card titles, widget titles
+  7. Body Large: Lead paragraphs, introductions
+  8. Body: All body text
+  9. Small: Secondary information
+  10. Caption: Labels, metadata, timestamps
+
+  SPACING RULES:
+  - Headings: margin-bottom creates visual rhythm
+  - Paragraphs: 24px spacing (desktop), 16px (mobile)
+  - Max-width: Prevents lines from becoming too long
+  - Optimal reading: 60-75 characters per line
+
+  LETTER SPACING:
+  - Larger text = tighter spacing (negative values)
+  - Smaller text = normal spacing
+  - Captions = slight tracking for readability
+
+  LINE HEIGHT:
+  - Headlines: 1.1-1.25 (tight)
+  - Body: 1.6-1.65 (relaxed)
+  - Small text: 1.5 (compact)
+*/

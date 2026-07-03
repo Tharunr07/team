@@ -1,0 +1,172 @@
+/* ============================================
+   EFFELIX AI INNOVATIONS - GRID SYSTEM
+   12-column responsive grid
+   ============================================ */
+
+/* ==========================================
+   GRID CONTAINER
+   ========================================== */
+.grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.grid--no-gap {
+  gap: 0;
+}
+
+.grid--sm-gap {
+  gap: var(--space-4);
+}
+
+.grid--lg-gap {
+  gap: var(--space-8);
+}
+
+/* ==========================================
+   GRID COLUMNS
+   ========================================== */
+.col-1  { grid-column: span 1; }
+.col-2  { grid-column: span 2; }
+.col-3  { grid-column: span 3; }
+.col-4  { grid-column: span 4; }
+.col-5  { grid-column: span 5; }
+.col-6  { grid-column: span 6; }
+.col-7  { grid-column: span 7; }
+.col-8  { grid-column: span 8; }
+.col-9  { grid-column: span 9; }
+.col-10 { grid-column: span 10; }
+.col-11 { grid-column: span 11; }
+.col-12 { grid-column: span 12; }
+
+/* ==========================================
+   RESPONSIVE GRID - TABLET
+   ========================================== */
+@media (max-width: 1024px) {
+  .grid {
+    gap: var(--space-5);
+  }
+
+  .col-md-1  { grid-column: span 1; }
+  .col-md-2  { grid-column: span 2; }
+  .col-md-3  { grid-column: span 3; }
+  .col-md-4  { grid-column: span 4; }
+  .col-md-5  { grid-column: span 5; }
+  .col-md-6  { grid-column: span 6; }
+  .col-md-7  { grid-column: span 7; }
+  .col-md-8  { grid-column: span 8; }
+  .col-md-9  { grid-column: span 9; }
+  .col-md-10 { grid-column: span 10; }
+  .col-md-11 { grid-column: span 11; }
+  .col-md-12 { grid-column: span 12; }
+}
+
+/* ==========================================
+   RESPONSIVE GRID - MOBILE
+   ========================================== */
+@media (max-width: 768px) {
+  .grid {
+    gap: var(--space-4);
+    grid-template-columns: 1fr;
+  }
+
+  .col-1, .col-2, .col-3, .col-4, .col-5, .col-6,
+  .col-7, .col-8, .col-9, .col-10, .col-11, .col-12,
+  .col-md-1, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6,
+  .col-md-7, .col-md-8, .col-md-9, .col-md-10, .col-md-11, .col-md-12 {
+    grid-column: span 1;
+  }
+
+  .col-sm-6 {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    gap: var(--space-3);
+  }
+}
+
+/* ==========================================
+   AUTO-FIT GRID (Alternative)
+   ========================================== */
+.grid--auto {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.grid--auto-sm {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.grid--auto-lg {
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+/* ==========================================
+   FLEXBOX UTILITIES
+   ========================================== */
+.flex {
+  display: flex;
+}
+
+.flex--row {
+  flex-direction: row;
+}
+
+.flex--column {
+  flex-direction: column;
+}
+
+.flex--wrap {
+  flex-wrap: wrap;
+}
+
+.flex--center {
+  align-items: center;
+  justify-content: center;
+}
+
+.flex--between {
+  justify-content: space-between;
+}
+
+.flex--gap-sm {
+  gap: var(--space-3);
+}
+
+.flex--gap-md {
+  gap: var(--space-4);
+}
+
+.flex--gap-lg {
+  gap: var(--space-6);
+}
+
+/* ==========================================
+   ALIGNMENT UTILITIES
+   ========================================== */
+.items-center {
+  align-items: center;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.items-end {
+  align-items: flex-end;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}

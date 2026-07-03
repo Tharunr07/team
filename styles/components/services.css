@@ -1,0 +1,433 @@
+/* ============================================
+   EFFELIX AI INNOVATIONS - SERVICES SECTION
+   Premium service cards with glass morphism
+   ============================================ */
+
+/* ==========================================
+   SERVICES BASE
+   ========================================== */
+.services {
+  position: relative;
+  width: 100%;
+  padding-top: var(--space-13);
+  padding-bottom: var(--space-13);
+  padding-left: var(--space-20);
+  padding-right: var(--space-20);
+  background: var(--color-bg-primary);
+  overflow: hidden;
+}
+
+.services__background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.services__gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(45, 74, 62, 0.08) 0%, transparent 50%);
+}
+
+/* ==========================================
+   SERVICES CONTAINER
+   ========================================== */
+.services__container {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   SERVICES HEADER
+   ========================================== */
+.services__header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto var(--space-16);
+  animation: slide-up var(--duration-slow) var(--ease-out);
+}
+
+.services__label {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur-light);
+  -webkit-backdrop-filter: var(--glass-blur-light);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-small-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  letter-spacing: 0.025em;
+  margin-bottom: var(--space-6);
+}
+
+.services__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  font-weight: var(--font-weight-extrabold);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-6);
+}
+
+.services__subtitle {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: var(--font-weight-normal);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   SERVICES GRID
+   ========================================== */
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin-bottom: var(--space-12);
+}
+
+/* ==========================================
+   SERVICE CARD
+   ========================================== */
+.service-card {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-8);
+  transition: all var(--transition-hover);
+  animation: slide-up var(--duration-slow) var(--ease-out) backwards;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-card:nth-child(1) { animation-delay: 0ms; }
+.service-card:nth-child(2) { animation-delay: 100ms; }
+.service-card:nth-child(3) { animation-delay: 200ms; }
+.service-card:nth-child(4) { animation-delay: 300ms; }
+.service-card:nth-child(5) { animation-delay: 400ms; }
+.service-card:nth-child(6) { animation-delay: 500ms; }
+.service-card:nth-child(7) { animation-delay: 600ms; }
+
+.service-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-glass-lg), var(--shadow-xl);
+}
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-brand-500), var(--color-brand-600));
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+  opacity: 0;
+  transition: opacity var(--transition-hover);
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+/* ==========================================
+   SERVICE CARD ICON
+   ========================================== */
+.service-card__icon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--color-brand-20), var(--color-brand-30));
+  border: 1px solid var(--color-brand-30);
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-6);
+  color: var(--color-brand-400);
+  transition: all var(--transition-hover);
+}
+
+.service-card:hover .service-card__icon {
+  background: linear-gradient(135deg, var(--color-brand-30), var(--color-brand-40));
+  transform: scale(1.05);
+}
+
+.service-card__icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+/* ==========================================
+   SERVICE CARD CONTENT
+   ========================================== */
+.service-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--text-h3-line-height);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-4);
+}
+
+.service-card__description {
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--text-body-line-height);
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-6);
+  flex: 1;
+}
+
+/* ==========================================
+   SERVICE CARD FEATURES
+   ========================================== */
+.service-card__features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.service-card__feature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-small-size);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-muted);
+}
+
+.service-card__feature-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--color-success);
+  flex-shrink: 0;
+}
+
+/* ==========================================
+   SERVICE CARD CTA
+   ========================================== */
+.service-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-body-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-brand-400);
+  text-decoration: none;
+  transition: all var(--transition-hover);
+  margin-top: auto;
+}
+
+.service-card__cta:hover {
+  color: var(--color-brand-300);
+  gap: var(--space-3);
+}
+
+.service-card__cta svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--transition-hover);
+}
+
+.service-card__cta:hover svg {
+  transform: translateX(4px);
+}
+
+/* ==========================================
+   SERVICES CTA SECTION
+   ========================================== */
+.services__cta {
+  text-align: center;
+  padding: var(--space-12);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  animation: slide-up var(--duration-slow) var(--ease-out) 700ms backwards;
+}
+
+.services__cta-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-h2-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--text-h2-line-height);
+  color: var(--color-text-primary);
+  margin: 0 0 var(--space-4);
+}
+
+.services__cta-text {
+  font-family: var(--font-body);
+  font-size: var(--text-body-large-size);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 600px;
+  margin: 0 auto var(--space-8);
+}
+
+.services__cta-buttons {
+  display: flex;
+  gap: var(--space-4);
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ==========================================
+   SERVICES RESPONSIVE - LAPTOP (1280px)
+   ========================================== */
+@media (max-width: 1280px) {
+  .services {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+    padding-left: var(--space-10);
+    padding-right: var(--space-10);
+  }
+
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ==========================================
+   SERVICES RESPONSIVE - TABLET (1024px)
+   ========================================== */
+@media (max-width: 1024px) {
+  .services {
+    padding-top: var(--space-11);
+    padding-bottom: var(--space-11);
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+
+  .services__header {
+    margin-bottom: var(--space-12);
+  }
+
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+  }
+
+  .service-card {
+    padding: var(--space-6);
+  }
+}
+
+/* ==========================================
+   SERVICES RESPONSIVE - MOBILE (768px)
+   ========================================== */
+@media (max-width: 768px) {
+  .services {
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-10);
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .services__header {
+    margin-bottom: var(--space-10);
+  }
+
+  .services__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .service-card {
+    padding: var(--space-6);
+  }
+
+  .services__cta {
+    padding: var(--space-8);
+  }
+
+  .services__cta-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .services__cta-buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================
+   SERVICES RESPONSIVE - SMALL MOBILE (390px)
+   ========================================== */
+@media (max-width: 390px) {
+  .services {
+    padding-top: var(--space-9);
+    padding-bottom: var(--space-9);
+  }
+
+  .services__title {
+    font-size: 2rem;
+  }
+
+  .services__subtitle {
+    font-size: 1rem;
+  }
+
+  .service-card {
+    padding: var(--space-5);
+  }
+
+  .service-card__icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .service-card__icon svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* ==========================================
+   SERVICES ANIMATIONS
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+  .services__header,
+  .service-card,
+  .services__cta {
+    animation: none;
+  }
+
+  .service-card:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================
+   SERVICES ACCESSIBILITY
+   ========================================== */
+.service-card:focus-within {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 4px;
+}
+
+.service-card__cta:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 4px;
+  border-radius: var(--radius-small);
+}

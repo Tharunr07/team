@@ -1,0 +1,85 @@
+/* ============================================
+   EFFELIX AI INNOVATIONS - EFFECTS SYSTEM
+   Glass effects, transitions, z-index
+   ============================================ */
+
+:root {
+  /* ==========================================
+     GLASS EFFECTS
+     ========================================== */
+  --glass-bg: rgba(26, 26, 36, 0.6);
+  --glass-bg-light: rgba(26, 26, 36, 0.4);
+  --glass-bg-heavy: rgba(26, 26, 36, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-light: rgba(255, 255, 255, 0.05);
+  --glass-blur: blur(20px);
+  --glass-blur-light: blur(12px);
+  --glass-blur-heavy: blur(32px);
+
+  /* Glass card preset */
+  --glass-card: var(--glass-bg) var(--glass-blur) var(--glass-border);
+  --glass-card-light: var(--glass-bg-light) var(--glass-blur-light) var(--glass-border-light);
+  --glass-card-heavy: var(--glass-bg-heavy) var(--glass-blur-heavy) var(--glass-border);
+
+  /* Glass navigation preset */
+  --glass-nav: rgba(10, 10, 15, 0.8) var(--glass-blur) var(--glass-border);
+
+  /* ==========================================
+     TRANSITIONS
+     ========================================== */
+  --transition-fast: 150ms;
+  --transition-base: 250ms;
+  --transition-slow: 350ms;
+  --transition-slower: 500ms;
+
+  --transition-easing: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-easing-in: cubic-bezier(0.4, 0, 1, 1);
+  --transition-easing-out: cubic-bezier(0, 0, 0.2, 1);
+  --transition-easing-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --transition-hover: var(--transition-base) var(--transition-easing);
+  --transition-focus: var(--transition-fast) var(--transition-easing);
+  --transition-page: var(--transition-slow) var(--transition-easing-out);
+
+  /* ==========================================
+     Z-INDEX SCALE
+     ========================================== */
+  --z-index-dropdown: 100;
+  --z-index-sticky: 200;
+  --z-index-fixed: 300;
+  --z-index-modal-backdrop: 400;
+  --z-index-modal: 500;
+  --z-index-popover: 600;
+  --z-index-tooltip: 700;
+  --z-index-max: 9999;
+
+  /* ==========================================
+     CONTAINER WIDTHS
+     ========================================== */
+  --container-desktop: 1280px;
+  --container-laptop: 1024px;
+  --container-tablet: 768px;
+  --container-mobile: 100%;
+
+  /* ==========================================
+     BREAKPOINTS
+     ========================================== */
+  --breakpoint-mobile: 640px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-laptop: 1024px;
+  --breakpoint-desktop: 1280px;
+  --breakpoint-wide: 1536px;
+}
+
+/* ==========================================
+   LIGHT THEME EFFECTS
+   ========================================== */
+[data-theme="light"] {
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-bg-light: rgba(255, 255, 255, 0.5);
+  --glass-bg-heavy: rgba(255, 255, 255, 0.9);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --glass-border-light: rgba(0, 0, 0, 0.05);
+
+  --glass-nav: rgba(250, 250, 250, 0.85) var(--glass-blur) var(--glass-border);
+}

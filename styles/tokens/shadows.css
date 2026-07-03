@@ -1,0 +1,75 @@
+/* ============================================
+   EFFELIX AI INNOVATIONS - SHADOW SYSTEM
+   Layered shadows for depth and elevation
+   ============================================ */
+
+:root {
+  /* ==========================================
+     BASE SHADOWS
+     ========================================== */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+  /* ==========================================
+     COLORED SHADOWS (Brand)
+     ========================================== */
+  --shadow-brand-sm: 0 2px 8px rgba(139, 92, 246, 0.25);
+  --shadow-brand-md: 0 4px 16px rgba(139, 92, 246, 0.3);
+  --shadow-brand-lg: 0 8px 24px rgba(139, 92, 246, 0.35);
+
+  --shadow-bronze-sm: 0 2px 8px rgba(212, 165, 116, 0.2);
+  --shadow-bronze-md: 0 4px 16px rgba(212, 165, 116, 0.25);
+  --shadow-bronze-lg: 0 8px 24px rgba(212, 165, 116, 0.3);
+
+  /* ==========================================
+     GLASS SHADOWS
+     ========================================== */
+  --shadow-glass-sm: 0 2px 8px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-glass-md: 0 4px 16px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-glass-lg: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+  /* ==========================================
+     HOVER SHADOWS
+     ========================================== */
+  --shadow-hover-sm: 0 4px 8px 0 rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.4);
+  --shadow-hover-md: 0 8px 12px -2px rgba(0, 0, 0, 0.4), 0 4px 6px -3px rgba(0, 0, 0, 0.4);
+  --shadow-hover-lg: 0 16px 24px -4px rgba(0, 0, 0, 0.4), 0 8px 12px -6px rgba(0, 0, 0, 0.4);
+
+  --shadow-hover-brand: 0 8px 24px rgba(139, 92, 246, 0.4);
+  --shadow-hover-bronze: 0 8px 24px rgba(212, 165, 116, 0.35);
+}
+
+/* ==========================================
+   LIGHT THEME SHADOWS
+   ========================================== */
+[data-theme="light"] {
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+
+  --shadow-brand-sm: 0 2px 8px rgba(124, 58, 237, 0.2);
+  --shadow-brand-md: 0 4px 16px rgba(124, 58, 237, 0.25);
+  --shadow-brand-lg: 0 8px 24px rgba(124, 58, 237, 0.3);
+
+  --shadow-bronze-sm: 0 2px 8px rgba(184, 134, 11, 0.15);
+  --shadow-bronze-md: 0 4px 16px rgba(184, 134, 11, 0.2);
+  --shadow-bronze-lg: 0 8px 24px rgba(184, 134, 11, 0.25);
+
+  --shadow-glass-sm: 0 2px 8px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --shadow-glass-md: 0 4px 16px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shadow-glass-lg: 0 8px 32px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 1);
+
+  --shadow-hover-sm: 0 4px 8px 0 rgba(0, 0, 0, 0.12), 0 2px 4px -1px rgba(0, 0, 0, 0.08);
+  --shadow-hover-md: 0 8px 12px -2px rgba(0, 0, 0, 0.15), 0 4px 6px -3px rgba(0, 0, 0, 0.1);
+  --shadow-hover-lg: 0 16px 24px -4px rgba(0, 0, 0, 0.18), 0 8px 12px -6px rgba(0, 0, 0, 0.12);
+
+  --shadow-hover-brand: 0 8px 24px rgba(124, 58, 237, 0.3);
+  --shadow-hover-bronze: 0 8px 24px rgba(184, 134, 11, 0.25);
+}

@@ -1,0 +1,284 @@
+/* ============================================
+   EFFELIX AI INNOVATIONS - ICON SYSTEM
+   Lucide icon library - sizing and spacing rules
+   ============================================ */
+
+/* ==========================================
+   ICON LIBRARY
+   ========================================== */
+/* 
+  RECOMMENDED: Lucide Icons
+  - Consistent stroke width
+  - Modern, clean design
+  - Tree-shakeable
+  - 1000+ icons
+  - Usage: npm install lucide-react (React) or lucide (vanilla)
+  - Docs: https://lucide.dev
+*/
+
+/* ==========================================
+   ICON TOKENS
+   ========================================== */
+:root {
+  /* Icon Sizes */
+  --icon-xs: 0.75rem;      /* 12px */
+  --icon-sm: 0.875rem;     /* 14px */
+  --icon-md: 1rem;         /* 16px - default */
+  --icon-lg: 1.25rem;      /* 20px */
+  --icon-xl: 1.5rem;       /* 24px */
+  --icon-2xl: 2rem;        /* 32px */
+  --icon-3xl: 3rem;        /* 48px */
+
+  /* Icon Stroke Width */
+  --icon-stroke-thin: 1px;
+  --icon-stroke-normal: 1.5px;
+  --icon-stroke-bold: 2px;
+  --icon-stroke-thick: 2.5px;
+
+  /* Icon Spacing */
+  --icon-spacing-xs: var(--space-1);
+  --icon-spacing-sm: var(--space-2);
+  --icon-spacing-md: var(--space-3);
+  --icon-spacing-lg: var(--space-4);
+
+  /* Icon Colors */
+  --icon-color-default: var(--color-text-secondary);
+  --icon-color-muted: var(--color-text-muted);
+  --icon-color-brand: var(--color-brand-purple);
+  --icon-color-bronze: var(--color-bronze);
+  --icon-color-success: var(--color-success);
+  --icon-color-warning: var(--color-warning);
+  --icon-color-error: var(--color-error);
+  --icon-color-info: var(--color-info);
+}
+
+/* ==========================================
+   ICON BASE
+   ========================================== */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  stroke-width: var(--icon-stroke-normal);
+  color: var(--icon-color-default);
+  transition: color var(--transition-hover);
+}
+
+.icon svg {
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: inherit;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ==========================================
+   ICON SIZES
+   ========================================== */
+.icon--xs {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+.icon--sm {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+.icon--md {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.icon--lg {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}
+
+.icon--xl {
+  width: var(--icon-xl);
+  height: var(--icon-xl);
+}
+
+.icon--2xl {
+  width: var(--icon-2xl);
+  height: var(--icon-2xl);
+}
+
+.icon--3xl {
+  width: var(--icon-3xl);
+  height: var(--icon-3xl);
+}
+
+/* ==========================================
+   ICON STROKE WEIGHTS
+   ========================================== */
+.icon--thin {
+  stroke-width: var(--icon-stroke-thin);
+}
+
+.icon--normal {
+  stroke-width: var(--icon-stroke-normal);
+}
+
+.icon--bold {
+  stroke-width: var(--icon-stroke-bold);
+}
+
+.icon--thick {
+  stroke-width: var(--icon-stroke-thick);
+}
+
+/* ==========================================
+   ICON COLORS
+   ========================================== */
+.icon--muted {
+  color: var(--icon-color-muted);
+}
+
+.icon--brand {
+  color: var(--icon-color-brand);
+}
+
+.icon--bronze {
+  color: var(--icon-color-bronze);
+}
+
+.icon--success {
+  color: var(--icon-color-success);
+}
+
+.icon--warning {
+  color: var(--icon-color-warning);
+}
+
+.icon--error {
+  color: var(--icon-color-error);
+}
+
+.icon--info {
+  color: var(--icon-color-info);
+}
+
+/* ==========================================
+   ICON WITH TEXT
+   ========================================== */
+.icon--left {
+  margin-right: var(--icon-spacing-md);
+}
+
+.icon--right {
+  margin-left: var(--icon-spacing-md);
+  order: 1;
+}
+
+.icon--top {
+  margin-bottom: var(--icon-spacing-md);
+}
+
+.icon--only {
+  padding: var(--icon-spacing-sm);
+}
+
+/* ==========================================
+   ICON BUTTONS
+   ========================================== */
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-medium);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-hover);
+  color: var(--icon-color-default);
+}
+
+.icon-button:hover {
+  background: var(--color-white-10);
+  color: var(--color-text-primary);
+}
+
+.icon-button:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.icon-button--sm {
+  width: 2rem;
+  height: 2rem;
+}
+
+.icon-button--lg {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* ==========================================
+   ICON IN BUTTONS
+   ========================================== */
+.btn .icon {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+.btn--lg .icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.btn--sm .icon {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+
+/* ==========================================
+   ANIMATED ICONS
+   ========================================== */
+.icon--spin {
+  animation: icon-spin 1s linear infinite;
+}
+
+@keyframes icon-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.icon--pulse {
+  animation: icon-pulse 2s ease-in-out infinite;
+}
+
+@keyframes icon-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE ICONS
+   ========================================== */
+@media (max-width: 768px) {
+  .icon--3xl {
+    width: var(--icon-2xl);
+    height: var(--icon-2xl);
+  }
+
+  .icon--2xl {
+    width: var(--icon-xl);
+    height: var(--icon-xl);
+  }
+}

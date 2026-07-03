@@ -1,0 +1,349 @@
+/* ============================================
+   EFFELIX AI INNOVATIONS - BUTTON SYSTEM
+   Design specifications only - no implementation
+   ============================================ */
+
+/* ==========================================
+   BUTTON BASE TOKENS
+   ========================================== */
+:root {
+  /* Primary Button */
+  --btn-primary-bg: var(--color-brand-purple);
+  --btn-primary-bg-hover: var(--color-brand-purple-light);
+  --btn-primary-text: var(--color-text-primary);
+  --btn-primary-shadow: var(--shadow-brand-sm);
+  --btn-primary-shadow-hover: var(--shadow-brand-md);
+
+  /* Secondary Button */
+  --btn-secondary-bg: transparent;
+  --btn-secondary-bg-hover: var(--color-brand-purple-20);
+  --btn-secondary-text: var(--color-brand-purple);
+  --btn-secondary-border: var(--color-brand-purple);
+  --btn-secondary-shadow: none;
+  --btn-secondary-shadow-hover: var(--shadow-brand-sm);
+
+  /* Ghost Button */
+  --btn-ghost-bg: transparent;
+  --btn-ghost-bg-hover: var(--color-white-10);
+  --btn-ghost-text: var(--color-text-secondary);
+  --btn-ghost-text-hover: var(--color-text-primary);
+  --btn-ghost-shadow: none;
+
+  /* WhatsApp Button */
+  --btn-whatsapp-bg: var(--color-success);
+  --btn-whatsapp-bg-hover: #20bd5a;
+  --btn-whatsapp-text: var(--color-text-primary);
+  --btn-whatsapp-shadow: var(--shadow-brand-sm);
+
+  /* Text Link */
+  --btn-link-text: var(--color-brand-purple);
+  --btn-link-text-hover: var(--color-brand-purple-light);
+
+  /* Button Sizing */
+  --btn-padding-x: var(--space-button-padding-x);
+  --btn-padding-y: var(--space-button-padding-y);
+  --btn-padding-x-mobile: var(--space-button-padding-x-mobile);
+  --btn-padding-y-mobile: var(--space-button-padding-y-mobile);
+  --btn-radius: var(--radius-button);
+  --btn-radius-lg: var(--radius-button-lg);
+  --btn-font-size: var(--text-body-size);
+  --btn-font-weight: var(--font-weight-medium);
+  --btn-transition: var(--transition-hover);
+  --btn-min-height: 2.75rem;
+  --btn-min-height-mobile: 2.5rem;
+}
+
+/* ==========================================
+   BUTTON SPECIFICATIONS
+   ========================================== */
+
+/*
+  PRIMARY BUTTON
+  Usage: Main CTAs, form submissions, primary actions
+  States: Default, Hover, Focus, Disabled, Loading
+*/
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border-radius: var(--btn-radius);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  min-height: var(--btn-min-height);
+  box-shadow: var(--btn-primary-shadow);
+  transition: all var(--btn-transition);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--btn-primary-bg-hover);
+  box-shadow: var(--btn-primary-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-primary--loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.btn-primary--loading::after {
+  content: '';
+  position: absolute;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+/*
+  SECONDARY BUTTON
+  Usage: Secondary actions, alternative CTAs
+  States: Default, Hover, Focus, Disabled, Loading
+*/
+.btn-secondary {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border-radius: var(--btn-radius);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  min-height: var(--btn-min-height);
+  border: 1px solid var(--btn-secondary-border);
+  box-shadow: var(--btn-secondary-shadow);
+  transition: all var(--btn-transition);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--btn-secondary-bg-hover);
+  box-shadow: var(--btn-secondary-shadow-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/*
+  GHOST BUTTON
+  Usage: Tertiary actions, low-emphasis actions
+  States: Default, Hover, Focus, Disabled
+*/
+.btn-ghost {
+  background: var(--btn-ghost-bg);
+  color: var(--btn-ghost-text);
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border-radius: var(--btn-radius);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  min-height: var(--btn-min-height);
+  box-shadow: var(--btn-ghost-shadow);
+  transition: all var(--btn-transition);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  border: none;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--btn-ghost-bg-hover);
+  color: var(--btn-ghost-text-hover);
+}
+
+.btn-ghost:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.btn-ghost:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/*
+  WHATSAPP BUTTON
+  Usage: WhatsApp contact CTA
+  States: Default, Hover, Focus, Disabled
+*/
+.btn-whatsapp {
+  background: var(--btn-whatsapp-bg);
+  color: var(--btn-whatsapp-text);
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border-radius: var(--btn-radius);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  min-height: var(--btn-min-height);
+  box-shadow: var(--btn-whatsapp-shadow);
+  transition: all var(--btn-transition);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  border: none;
+}
+
+.btn-whatsapp:hover:not(:disabled) {
+  background: var(--btn-whatsapp-bg-hover);
+  box-shadow: var(--shadow-brand-md);
+  transform: translateY(-1px);
+}
+
+.btn-whatsapp:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.btn-whatsapp:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-whatsapp:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/*
+  TEXT LINK
+  Usage: Inline links, navigation links
+  States: Default, Hover, Focus
+*/
+.btn-link {
+  background: transparent;
+  color: var(--btn-link-text);
+  padding: var(--space-1) 0;
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  transition: color var(--btn-transition);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: none;
+  text-decoration: none;
+  position: relative;
+}
+
+.btn-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--btn-link-text-hover);
+  transition: width var(--btn-transition);
+}
+
+.btn-link:hover {
+  color: var(--btn-link-text-hover);
+}
+
+.btn-link:hover::after {
+  width: 100%;
+}
+
+.btn-link:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-small);
+}
+
+/*
+  BUTTON SIZES
+*/
+.btn--sm {
+  padding: var(--space-2) var(--space-4);
+  min-height: 2.25rem;
+  font-size: var(--text-small-size);
+}
+
+.btn--lg {
+  padding: var(--space-4) var(--space-8);
+  min-height: 3.25rem;
+  font-size: var(--text-body-large-size);
+  border-radius: var(--btn-radius-lg);
+}
+
+/*
+  BUTTON WITH ICON
+*/
+.btn--icon-only {
+  padding: var(--space-3);
+  aspect-ratio: 1;
+}
+
+.btn--icon-left {
+  flex-direction: row;
+}
+
+.btn--icon-right {
+  flex-direction: row-reverse;
+}
+
+/* ==========================================
+   RESPONSIVE BUTTONS
+   ========================================== */
+@media (max-width: 768px) {
+  :root {
+    --btn-padding-x: var(--btn-padding-x-mobile);
+    --btn-padding-y: var(--btn-padding-y-mobile);
+    --btn-min-height: var(--btn-min-height-mobile);
+  }
+
+  .btn--lg {
+    padding: var(--space-3) var(--space-6);
+    min-height: 2.75rem;
+  }
+}
+
+/* ==========================================
+   KEYFRAMES
+   ========================================== */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

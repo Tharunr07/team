@@ -1,0 +1,65 @@
+/* ============================================
+   EFFELIX AI INNOVATIONS - SPACING SYSTEM
+   8px base spacing grid
+   ============================================ */
+
+:root {
+  /* ==========================================
+     BASE SPACING SCALE (8px grid)
+     ========================================== */
+  --space-0: 0;
+  --space-1: 0.25rem;    /* 4px */
+  --space-2: 0.5rem;     /* 8px */
+  --space-3: 0.75rem;    /* 12px */
+  --space-4: 1rem;       /* 16px */
+  --space-5: 1.5rem;     /* 24px */
+  --space-6: 2rem;       /* 32px */
+  --space-7: 2.5rem;     /* 40px */
+  --space-8: 3rem;       /* 48px */
+  --space-9: 4rem;       /* 64px */
+  --space-10: 5rem;      /* 80px */
+  --space-11: 6rem;      /* 96px */
+  --space-12: 7.5rem;    /* 120px */
+  --space-13: 10rem;     /* 160px */
+
+  /* ==========================================
+     SEMANTIC SPACING
+     ========================================== */
+  --space-section-vertical: var(--space-12);
+  --space-section-vertical-mobile: var(--space-9);
+  --space-section-horizontal: var(--space-6);
+  --space-section-horizontal-mobile: var(--space-4);
+
+  --space-component-gap: var(--space-6);
+  --space-component-gap-mobile: var(--space-4);
+
+  --space-element-gap: var(--space-4);
+  --space-element-gap-mobile: var(--space-3);
+
+  /* ==========================================
+     LAYOUT SPACING
+     ========================================== */
+  --space-nav-height: 4rem;
+  --space-nav-height-mobile: 3.5rem;
+
+  --space-container-padding: var(--space-6);
+  --space-container-padding-mobile: var(--space-4);
+
+  --space-card-padding: var(--space-6);
+  --space-card-padding-mobile: var(--space-4);
+
+  --space-button-padding-x: var(--space-6);
+  --space-button-padding-y: var(--space-3);
+  --space-button-padding-x-mobile: var(--space-5);
+  --space-button-padding-y-mobile: var(--space-2);
+
+  /* ==========================================
+     RESPONSIVE SPACING
+     ========================================== */
+  --space-responsive-xs: var(--space-2);
+  --space-responsive-sm: var(--space-3);
+  --space-responsive-md: var(--space-4);
+  --space-responsive-lg: var(--space-5);
+  --space-responsive-xl: var(--space-6);
+  --space-responsive-2xl: var(--space-8);
+}

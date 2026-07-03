@@ -1,0 +1,287 @@
+/* ============================================
+   EFFELIX AI INNOVATIONS - MOTION PRINCIPLES
+   Animation rules and guidelines - no implementation
+   ============================================ */
+
+:root {
+  /* ==========================================
+     ANIMATION DURATIONS
+     ========================================== */
+  --duration-instant: 100ms;
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --duration-slow: 400ms;
+  --duration-slower: 600ms;
+  --duration-slowest: 800ms;
+
+  /* ==========================================
+     HOVER DURATIONS
+     ========================================== */
+  --duration-hover: var(--duration-fast);
+  --duration-hover-slow: var(--duration-normal);
+
+  /* ==========================================
+     PAGE TRANSITIONS
+     ========================================== */
+  --duration-page-enter: var(--duration-slow);
+  --duration-page-exit: var(--duration-fast);
+
+  /* ==========================================
+     SCROLL REVEAL
+     ========================================== */
+  --duration-reveal: var(--duration-slower);
+  --duration-reveal-stagger: 100ms;
+
+  /* ==========================================
+     EASING FUNCTIONS
+     ========================================== */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-sharp: cubic-bezier(0.4, 0, 0.6, 1);
+
+  /* ==========================================
+     COMMON ANIMATIONS
+     ========================================== */
+  --animation-fade-in: fade-in var(--duration-normal) var(--ease-out);
+  --animation-fade-out: fade-out var(--duration-fast) var(--ease-in);
+  --animation-slide-up: slide-up var(--duration-normal) var(--ease-out);
+  --animation-slide-down: slide-down var(--duration-normal) var(--ease-out);
+  --animation-scale-in: scale-in var(--duration-fast) var(--ease-bounce);
+  --animation-spin: spin 1s linear infinite;
+}
+
+/* ==========================================
+   MOTION GUIDELINES
+   ========================================== */
+
+/*
+  HOVER EFFECTS
+  - Use for interactive elements (buttons, cards, links)
+  - Duration: 200-300ms
+  - Easing: ease-out
+  - Properties: transform, opacity, box-shadow
+  - Avoid: layout-triggering properties (width, height, top, left)
+*/
+
+/*
+  PAGE TRANSITIONS
+  - Use for page/section changes
+  - Duration: 300-400ms
+  - Easing: ease-in-out
+  - Direction: fade + slight slide
+  - Stagger children by 50-100ms
+*/
+
+/*
+  SCROLL REVEAL
+  - Use for content entering viewport
+  - Duration: 400-600ms
+  - Easing: ease-out
+  - Direction: fade-up preferred
+  - Stagger: 100ms between items
+  - Trigger: 10-20% before element enters viewport
+*/
+
+/*
+  MICRO-INTERACTIONS
+  - Use for feedback (clicks, toggles, form inputs)
+  - Duration: 100-200ms
+  - Easing: ease-out
+  - Keep subtle and purposeful
+*/
+
+/*
+  LOADING STATES
+  - Use for async operations
+  - Duration: 600-800ms for loops
+  - Easing: linear for spinners
+  - Consider skeleton screens for content
+*/
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+    --duration-slowest: 0ms;
+    --duration-hover: 0ms;
+    --duration-hover-slow: 0ms;
+    --duration-page-enter: 0ms;
+    --duration-page-exit: 0ms;
+    --duration-reveal: 0ms;
+    --duration-reveal-stagger: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================
+   KEYFRAME TEMPLATES
+   ========================================== */
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* ==========================================
+   ANIMATION UTILITY CLASSES
+   ========================================== */
+.animate-fade-in {
+  animation: var(--animation-fade-in);
+}
+
+.animate-fade-out {
+  animation: var(--animation-fade-out);
+}
+
+.animate-slide-up {
+  animation: var(--animation-slide-up);
+}
+
+.animate-slide-down {
+  animation: var(--animation-slide-down);
+}
+
+.animate-scale-in {
+  animation: var(--animation-scale-in);
+}
+
+.animate-spin {
+  animation: var(--animation-spin);
+}
+
+.animate-pulse {
+  animation: var(--animation-pulse);
+}
+
+/* ==========================================
+   STAGGER ANIMATION HELPER
+   ========================================== */
+.stagger-children > * {
+  opacity: 0;
+  animation: slide-up var(--duration-reveal) var(--ease-out) forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: var(--duration-reveal-stagger); }
+.stagger-children > *:nth-child(3) { animation-delay: calc(var(--duration-reveal-stagger) * 2); }
+.stagger-children > *:nth-child(4) { animation-delay: calc(var(--duration-reveal-stagger) * 3); }
+.stagger-children > *:nth-child(5) { animation-delay: calc(var(--duration-reveal-stagger) * 4); }
+.stagger-children > *:nth-child(6) { animation-delay: calc(var(--duration-reveal-stagger) * 5); }
+.stagger-children > *:nth-child(7) { animation-delay: calc(var(--duration-reveal-stagger) * 6); }
+.stagger-children > *:nth-child(8) { animation-delay: calc(var(--duration-reveal-stagger) * 7); }
+.stagger-children > *:nth-child(9) { animation-delay: calc(var(--duration-reveal-stagger) * 8); }
+.stagger-children > *:nth-child(10) { animation-delay: calc(var(--duration-reveal-stagger) * 9); }

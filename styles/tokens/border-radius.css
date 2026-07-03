@@ -1,0 +1,29 @@
+/* ============================================
+   EFFELIX AI INNOVATIONS - BORDER RADIUS SYSTEM
+   Consistent corner radius scale
+   ============================================ */
+
+:root {
+  /* ==========================================
+     BORDER RADIUS SCALE
+     ========================================== */
+  --radius-none: 0;
+  --radius-small: 0.25rem;     /* 4px */
+  --radius-medium: 0.5rem;    /* 8px */
+  --radius-large: 0.75rem;    /* 12px */
+  --radius-xl: 1rem;          /* 16px */
+  --radius-2xl: 1.5rem;       /* 24px */
+  --radius-pill: 9999px;
+
+  /* ==========================================
+     SEMANTIC BORDER RADIUS
+     ========================================== */
+  --radius-button: var(--radius-medium);
+  --radius-button-lg: var(--radius-large);
+  --radius-card: var(--radius-large);
+  --radius-card-lg: var(--radius-xl);
+  --radius-input: var(--radius-medium);
+  --radius-modal: var(--radius-xl);
+  --radius-badge: var(--radius-pill);
+  --radius-tooltip: var(--radius-medium);
+}
