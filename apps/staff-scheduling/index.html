@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Scheduling &amp; Workforce Management — Effelix Prototype</title>
+<!--
+  Independent prototype built by Effelix AI Innovations.
+  Single-file vanilla HTML/CSS/JavaScript app. State persists in the
+  browser via localStorage. All people and data below are demo data.
+  This is NOT a deployed customer product. See README.md in this folder.
+-->
+<style>
+  :root{
+    --bg:#0A0A0F; --card:#12121A; --card2:#1A1A24;
+    --purple:#8B5CF6; --purple-dark:#6D28D9; --purple-soft:#C4B5FD;
+    --bronze:#D4A574; --bronze-light:#E8C39A;
+    --text:#FFFFFF; --text2:#D6D6E0; --muted:#9CA3AF;
+    --border:rgba(139,92,246,.25); --ok:#34D399; --warn:#FBBF24; --bad:#F87171;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text2);font-family:Inter,system-ui,sans-serif;padding:0 16px 64px}
+  header{max-width:1180px;margin:0 auto;padding:28px 0 8px}
+  .brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .brand-mark{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--purple),var(--purple-dark));display:flex;align-items:center;justify-content:center;font-family:'Hanken Grotesk',sans-serif;font-weight:800;color:#fff;font-size:20px}
+  h1{font-family:'Hanken Grotesk',sans-serif;font-size:1.55rem;margin:0;color:var(--text);letter-spacing:-.01em}
+  .proto-badge{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#241A00;background:linear-gradient(135deg,#E8C39A,var(--bronze));padding:.3rem .7rem;border-radius:999px}
+  .subtitle{color:var(--muted);margin:.5rem 0 0;max-width:760px;line-height:1.6;font-size:.93rem}
+  .toolbar{max-width:1180px;margin:18px auto 0;display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 18px}
+  .segment{display:inline-flex;background:var(--card2);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px}
+  .segment button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:.88rem;padding:.5rem 1.1rem;border-radius:999px;cursor:pointer}
+  .segment button.active{background:linear-gradient(135deg,var(--purple),var(--purple-dark));color:#fff}
+  .status-pill{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.35rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--muted)}
+  .status-pill.published{color:var(--ok);border-color:rgba(52,211,153,.5)}
+  .status-pill.draft{color:var(--warn);border-color:rgba(251,191,36,.5)}
+  .btn{border:1px solid transparent;border-radius:10px;padding:.55rem 1.15rem;font-weight:600;font-size:.9rem;cursor:pointer}
+  .btn-primary{background:linear-gradient(135deg,var(--purple),var(--purple-dark));color:#fff}
+  .btn-bronze{background:linear-gradient(135deg,#E8C39A,var(--bronze));color:#241A00}
+  .btn-ghost{background:transparent;border-color:rgba(139,92,246,.55);color:var(--purple-soft)}
+  .btn-small{padding:.35rem .8rem;font-size:.82rem;border-radius:8px}
+  .btn:active{transform:translateY(1px)}
+  main{max-width:1180px;margin:22px auto 0;display:grid;gap:22px}
+  section.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:18px;padding:20px 22px}
+  section.card h2{font-family:'Hanken Grotesk',sans-serif;font-size:1.15rem;color:var(--text);margin:0 0 4px}
+  section.card .hint{color:var(--muted);font-size:.86rem;margin:0 0 16px;line-height:1.6}
+  .week-label{color:var(--bronze-light);font-weight:600}
+  table.grid{width:100%;border-collapse:separate;border-spacing:4px;min-width:640px}
+  .table-wrap{overflow-x:auto}
+  th{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:600;padding:6px}
+  td.emp{color:var(--text);font-weight:600;font-size:.92rem;padding-right:10px;white-space:nowrap}
+  td.cell select{width:100%;background:#0D0D13;color:var(--text2);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:.5rem .35rem;font-size:.85rem;cursor:pointer}
+  td.cell select.s-Morning{border-color:rgba(139,92,246,.7);color:#fff}
+  td.cell select.s-Afternoon{border-color:rgba(212,165,116,.75);color:#fff}
+  td.cell select.s-Short{border-color:rgba(96,165,250,.7);color:#fff}
+  td.cell select.s-Night{border-color:rgba(129,140,248,.7);color:#fff}
+  td.cell select.conflict{border-color:var(--bad);background:rgba(248,113,113,.12)}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:.8rem;color:var(--muted)}
+  .legend .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .avail-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+  .avail-row:last-child{border-bottom:0}
+  .avail-name{width:130px;color:var(--text);font-weight:600;font-size:.92rem}
+  .day-chip{border:1px solid rgba(255,255,255,.16);background:transparent;color:var(--muted);border-radius:999px;padding:.32rem .7rem;font-size:.8rem;cursor:pointer;font-weight:600}
+  .day-chip.on{border-color:rgba(52,211,153,.6);color:var(--ok);background:rgba(52,211,153,.08)}
+  .day-chip.off{border-color:rgba(248,113,113,.55);color:var(--bad);background:rgba(248,113,113,.08)}
+  .req{border:1px solid rgba(255,255,255,.1);background:#0D0D13;border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .req p{margin:0 0 10px;line-height:1.55;font-size:.92rem}
+  .req .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .req select{background:var(--card2);color:var(--text2);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:.4rem .5rem}
+  .empty{color:var(--muted);font-size:.9rem;border:1px dashed rgba(255,255,255,.15);border-radius:12px;padding:16px;text-align:center}
+  table.hours{width:100%;border-collapse:collapse;min-width:520px}
+  table.hours th{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.1)}
+  table.hours td{padding:10px;border-bottom:1px solid rgba(255,255,255,.06);color:var(--text2)}
+  table.hours td.name{color:var(--text);font-weight:600}
+  .phone{max-width:400px;margin:0 auto;border:2px solid rgba(139,92,246,.45);border-radius:34px;padding:18px;background:#0D0D13;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .phone h3{margin:0 0 2px;color:var(--text);font-family:'Hanken Grotesk',sans-serif}
+  .phone .sub{color:var(--muted);font-size:.83rem;margin:0 0 14px}
+  .shift-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:11px 13px;margin-bottom:9px}
+  .shift-row b{color:var(--text);font-size:.9rem}
+  .shift-row span{color:var(--muted);font-size:.8rem;display:block}
+  .phone select.emp-select{width:100%;background:var(--card2);color:var(--text);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:.6rem;margin-bottom:14px}
+  .phone .mini-h{color:var(--bronze-light);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin:18px 0 8px}
+  .notif-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .notif-list li{background:#0D0D13;border:1px solid rgba(255,255,255,.08);border-left:3px solid var(--bronze);border-radius:10px;padding:10px 13px;font-size:.88rem;line-height:1.5}
+  .notif-list time{color:var(--muted);font-size:.75rem;display:block;margin-top:2px}
+  #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--card2);border:1px solid var(--bronze);color:var(--text);border-radius:12px;padding:.8rem 1.2rem;font-size:.9rem;opacity:0;pointer-events:none;transition:all .3s ease;z-index:50;max-width:90vw;text-align:center}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  .hidden{display:none!important}
+  footer{max-width:1180px;margin:26px auto 0;color:var(--muted);font-size:.8rem;line-height:1.6}
+  @media (max-width:640px){ h1{font-size:1.25rem} .avail-name{width:100%} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">E</div>
+    <h1>Staff Scheduling &amp; Workforce Management</h1>
+    <span class="proto-badge">Independent prototype</span>
+  </div>
+  <p class="subtitle">Effelix prototype for weekly staff scheduling, availability, shift cover and trading, working-hours totals and schedule publishing. Demo data only — stored locally in your browser. This is not a deployed customer product.</p>
+</header>
+
+<div class="toolbar" role="toolbar" aria-label="App controls">
+  <div class="segment" role="group" aria-label="Switch role view">
+    <button id="role-manager" class="active" type="button">Manager</button>
+    <button id="role-employee" type="button">Employee</button>
+  </div>
+  <span class="week-label" id="week-label"></span>
+  <span class="status-pill draft" id="publish-status">Draft</span>
+  <button class="btn btn-bronze" id="publish-btn" type="button">Publish schedule</button>
+  <button class="btn btn-ghost" id="reset-btn" type="button">Reset demo data</button>
+</div>
+
+<main>
+  <!-- MANAGER VIEW -->
+  <div id="manager-view">
+    <section class="card" id="schedule-section">
+      <h2>Weekly schedule</h2>
+      <p class="hint">Assign a shift to each employee per day. A red outline means the employee is marked unavailable that day. Hours update automatically.</p>
+      <div class="table-wrap">
+        <table class="grid" id="schedule-grid" aria-label="Weekly shift schedule"></table>
+      </div>
+      <div class="legend" id="shift-legend"></div>
+    </section>
+
+    <section class="card" id="availability-section">
+      <h2>Availability</h2>
+      <p class="hint">Toggle each day on (available) or off (unavailable / leave). Assignments that clash with availability are flagged in the schedule above.</p>
+      <div id="availability-list"></div>
+    </section>
+
+    <section class="card" id="requests-section">
+      <h2>Cover &amp; trade requests</h2>
+      <p class="hint">Pending employee requests. Approving a cover request moves the shift to the chosen colleague; approving a trade swaps the two employees' shifts for that day.</p>
+      <div id="requests-list"></div>
+    </section>
+
+    <section class="card" id="hours-section">
+      <h2>Working hours</h2>
+      <p class="hint">Totals calculated live from assigned shift definitions.</p>
+      <div class="table-wrap"><table class="hours" id="hours-table" aria-label="Working hours summary"></table></div>
+    </section>
+  </div>
+
+  <!-- EMPLOYEE VIEW -->
+  <div id="employee-view" class="hidden">
+    <section class="card" aria-label="Employee mobile dashboard">
+      <h2>Employee dashboard</h2>
+      <p class="hint">Mobile-first view: pick an employee to see their shifts, hours and availability, and to request cover or propose a trade. Demo only.</p>
+      <div class="phone" id="employee-phone">
+        <h3 id="emp-name">—</h3>
+        <p class="sub" id="emp-hours-label">—</p>
+        <label for="emp-select" class="mini-h" style="display:block">View as employee</label>
+        <select class="emp-select" id="emp-select"></select>
+        <div class="mini-h">My shifts this week</div>
+        <div id="emp-shifts"></div>
+        <div class="mini-h">My availability</div>
+        <div id="emp-availability" style="display:flex;flex-wrap:wrap;gap:7px"></div>
+        <div class="mini-h">Propose a shift trade</div>
+        <div id="emp-trade" style="display:grid;gap:8px"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card" id="notifications-section">
+    <h2>Notifications</h2>
+    <p class="hint">Activity log for this demo session (publishing, requests and decisions).</p>
+    <ul class="notif-list" id="notifications-list"></ul>
+  </section>
+</main>
+
+<footer>
+  Effelix AI Innovations — independent prototype. Built with vanilla HTML, CSS and JavaScript; state persists in localStorage (<code>effelix-staff-scheduling-v1</code>). No accounts, server, or real employee data.
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'effelix-staff-scheduling-v1';
+  var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  var SHIFT_DEFS = {
+    'Off':       { time: 'Not scheduled',      hours: 0, color: '#6B7280' },
+    'Morning':   { time: '09:00–17:00',        hours: 8, color: '#8B5CF6' },
+    'Short':     { time: '09:00–13:00',        hours: 4, color: '#60A5FA' },
+    'Afternoon': { time: '14:00–22:00',        hours: 8, color: '#D4A574' },
+    'Night':     { time: '22:00–06:00',        hours: 8, color: '#818CF8' }
+  };
+  var SHIFT_NAMES = Object.keys(SHIFT_DEFS);
+
+  function mondayOfWeek(d) {
+    var date = new Date(d); date.setHours(0, 0, 0, 0);
+    var day = (date.getDay() + 6) % 7; // Mon = 0
+    date.setDate(date.getDate() - day);
+    return date;
+  }
+  function fmt(d) { return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); }
+  function uid() { return Math.random().toString(36).slice(2, 9); }
+
+  function seed() {
+    var employees = [
+      { id: 'ananya',  name: 'Ananya R.', role: 'Manager' },
+      { id: 'bharath', name: 'Bharath K.', role: 'Staff' },
+      { id: 'charu',   name: 'Charu S.', role: 'Staff' },
+      { id: 'deepak',  name: 'Deepak M.', role: 'Staff' },
+      { id: 'ezhil',   name: 'Ezhil V.', role: 'Staff' }
+    ];
+    var O = 'Off', M = 'Morning', A = 'Afternoon', N = 'Night', S = 'Short';
+    var schedule = {
+      ananya:  [M, M, A, M, S, O, O],
+      bharath: [A, M, M, O, M, N, O],
+      charu:   [M, S, A, A, O, M, O],
+      deepak:  [N, O, M, M, A, S, O],
+      ezhil:   [S, A, N, S, O, A, M]
+    };
+    var availability = {
+      ananya:  [1,1,1,1,1,1,1], bharath: [1,1,1,1,1,1,1], charu: [1,1,1,1,1,1,1],
+      deepak:  [1,0,1,1,1,1,1], ezhil:   [1,1,1,1,1,1,0]
+    };
+    return {
+      employees: employees, schedule: schedule, availability: availability,
+      requests: [
+        { id: uid(), type: 'cover', fromId: 'bharath', day: 4, shift: 'Morning', coverId: 'charu', status: 'pending' },
+        { id: uid(), type: 'trade', fromId: 'ananya', day: 0, shift: 'Morning', tradeWithId: 'bharath', tradeShift: 'Afternoon', status: 'pending' }
+      ],
+      published: false,
+      notifications: [{ text: 'Demo workspace loaded with sample employees and shifts.', at: new Date().toISOString() }],
+      currentEmployeeId: 'bharath'
+    };
+  }
+
+  var state;
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      state = raw ? JSON.parse(raw) : seed();
+    } catch (e) { state = seed(); }
+    persist();
+  }
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function empById(id) { return state.employees.filter(function (e) { return e.id === id; })[0]; }
+  function hoursFor(empId) {
+    return state.schedule[empId].reduce(function (sum, s) { return sum + SHIFT_DEFS[s].hours; }, 0);
+  }
+  function notify(text) {
+    state.notifications.unshift({ text: text, at: new Date().toISOString() });
+    state.notifications = state.notifications.slice(0, 12);
+    persist(); renderNotifications();
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3200);
+  }
+
+  /* ---------- Schedule grid ---------- */
+  function renderSchedule() {
+    var monday = mondayOfWeek(new Date());
+    var sunday = new Date(monday); sunday.setDate(sunday.getDate() + 6);
+    document.getElementById('week-label').textContent = 'Week of ' + fmt(monday) + ' – ' + fmt(sunday);
+    var table = document.getElementById('schedule-grid');
+    var html = '<thead><tr><th scope="col">Employee</th>' + DAYS.map(function (d) {
+      return '<th scope="col">' + d + '</th>';
+    }).join('') + '</tr></thead><tbody>';
+    state.employees.forEach(function (emp) {
+      html += '<tr><td class="emp">' + emp.name + '</td>';
+      state.schedule[emp.id].forEach(function (shift, day) {
+        var conflict = shift !== 'Off' && !state.availability[emp.id][day];
+        html += '<td class="cell"><select data-emp="' + emp.id + '" data-day="' + day + '" class="s-' + shift + (conflict ? ' conflict' : '') + '"' +
+          (conflict ? ' title="Marked unavailable this day"' : '') +
+          ' aria-label="Shift for ' + emp.name + ' on ' + DAYS[day] + '">' +
+          SHIFT_NAMES.map(function (s) {
+            return '<option value="' + s + '"' + (s === shift ? ' selected' : '') + '>' + s + '</option>';
+          }).join('') + '</select></td>';
+      });
+      html += '</tr>';
+    });
+    table.innerHTML = html + '</tbody>';
+    table.querySelectorAll('select').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        var empId = sel.getAttribute('data-emp'), day = +sel.getAttribute('data-day');
+        state.schedule[empId][day] = sel.value;
+        if (state.published) { state.published = false; renderStatus(); }
+        persist(); renderSchedule(); renderHours(); renderEmployeeView();
+      });
+    });
+    var legend = document.getElementById('shift-legend');
+    legend.innerHTML = SHIFT_NAMES.map(function (s) {
+      return '<span><span class="dot" style="background:' + SHIFT_DEFS[s].color + '"></span>' + s + ' · ' + SHIFT_DEFS[s].time + ' (' + SHIFT_DEFS[s].hours + 'h)</span>';
+    }).join('') + '<span><span class="dot" style="background:#F87171"></span>Red outline = unavailable clash</span>';
+  }
+
+  /* ---------- Availability ---------- */
+  function dayChips(empId, onChange) {
+    return DAYS.map(function (d, day) {
+      var on = !!state.availability[empId][day];
+      return '<button type="button" class="day-chip ' + (on ? 'on' : 'off') + '" data-emp="' + empId + '" data-day="' + day + '" aria-pressed="' + on + '">' + d + ' · ' + (on ? 'Available' : 'Off') + '</button>';
+    }).join('');
+  }
+  function bindChips(container) {
+    container.querySelectorAll('.day-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var empId = chip.getAttribute('data-emp'), day = +chip.getAttribute('data-day');
+        state.availability[empId][day] = state.availability[empId][day] ? 0 : 1;
+        persist(); renderAvailability(); renderSchedule(); renderEmployeeView();
+      });
+    });
+  }
+  function renderAvailability() {
+    var wrap = document.getElementById('availability-list');
+    wrap.innerHTML = state.employees.map(function (emp) {
+      return '<div class="avail-row"><span class="avail-name">' + emp.name + '</span><span style="display:flex;flex-wrap:wrap;gap:7px">' + dayChips(emp.id) + '</span></div>';
+    }).join('');
+    bindChips(wrap);
+  }
+
+  /* ---------- Requests ---------- */
+  function renderRequests() {
+    var wrap = document.getElementById('requests-list');
+    var pending = state.requests.filter(function (r) { return r.status === 'pending'; });
+    if (!pending.length) { wrap.innerHTML = '<div class="empty">No pending requests. Employees can request cover or propose trades from the employee view.</div>'; return; }
+    wrap.innerHTML = pending.map(function (r) {
+      var from = empById(r.fromId);
+      if (r.type === 'cover') {
+        var opts = state.employees.filter(function (e) { return e.id !== r.fromId; }).map(function (e) {
+          return '<option value="' + e.id + '"' + (e.id === r.coverId ? ' selected' : '') + '>' + e.name + '</option>';
+        }).join('');
+        return '<div class="req"><p><strong style="color:#fff">Cover request</strong> — ' + from.name + ' needs cover for the <strong style="color:#E8C39A">' + r.shift + '</strong> shift on <strong style="color:#E8C39A">' + DAYS[r.day] + '</strong>.</p>' +
+          '<div class="actions"><label style="font-size:.85rem;color:#9CA3AF">Cover by <select data-cover-for="' + r.id + '">' + opts + '</select></label>' +
+          '<button type="button" class="btn btn-primary btn-small" data-approve="' + r.id + '">Approve &amp; reassign</button>' +
+          '<button type="button" class="btn btn-ghost btn-small" data-decline="' + r.id + '">Decline</button></div></div>';
+      }
+      var withEmp = empById(r.tradeWithId);
+      return '<div class="req"><p><strong style="color:#fff">Trade proposal</strong> — ' + from.name + ' offers their <strong style="color:#E8C39A">' + r.shift + '</strong> shift on <strong style="color:#E8C39A">' + DAYS[r.day] + '</strong> in exchange for ' + withEmp.name + '&rsquo;s <strong style="color:#E8C39A">' + r.tradeShift + '</strong>.</p>' +
+        '<div class="actions"><button type="button" class="btn btn-primary btn-small" data-approve="' + r.id + '">Approve &amp; swap</button>' +
+        '<button type="button" class="btn btn-ghost btn-small" data-decline="' + r.id + '">Decline</button></div></div>';
+    }).join('');
+    wrap.querySelectorAll('[data-approve]').forEach(function (btn) {
+      btn.addEventListener('click', function () { approveRequest(btn.getAttribute('data-approve'), wrap); });
+    });
+    wrap.querySelectorAll('[data-decline]').forEach(function (btn) {
+      btn.addEventListener('click', function () { declineRequest(btn.getAttribute('data-decline')); });
+    });
+  }
+  function approveRequest(id, wrap) {
+    var r = state.requests.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    if (r.type === 'cover') {
+      var sel = wrap.querySelector('[data-cover-for="' + id + '"]');
+      var coverId = sel ? sel.value : r.coverId;
+      state.schedule[r.fromId][r.day] = 'Off';
+      state.schedule[coverId][r.day] = r.shift;
+      notify('Cover approved: ' + empById(r.fromId).name + '\u2019s ' + r.shift + ' shift on ' + DAYS[r.day] + ' reassigned to ' + empById(coverId).name + '.');
+    } else {
+      var a = state.schedule[r.fromId][r.day], b = state.schedule[r.tradeWithId][r.day];
+      state.schedule[r.fromId][r.day] = b; state.schedule[r.tradeWithId][r.day] = a;
+      notify('Trade approved: ' + empById(r.fromId).name + ' and ' + empById(r.tradeWithId).name + ' swapped shifts on ' + DAYS[r.day] + '.');
+    }
+    r.status = 'approved';
+    if (state.published) { state.published = false; renderStatus(); }
+    persist(); renderSchedule(); renderRequests(); renderHours(); renderEmployeeView();
+    toast('Request approved and schedule updated.');
+  }
+  function declineRequest(id) {
+    var r = state.requests.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    r.status = 'declined';
+    persist(); renderRequests();
+    notify(r.type === 'cover' ? 'Cover request declined.' : 'Trade proposal declined.');
+    toast('Request declined.');
+  }
+
+  /* ---------- Hours ---------- */
+  function renderHours() {
+    var rows = state.employees.map(function (emp) {
+      var shifts = state.schedule[emp.id].filter(function (s) { return s !== 'Off'; }).length;
+      return '<tr><td class="name">' + emp.name + '</td><td>' + emp.role + '</td><td>' + shifts + '</td><td><strong style="color:#E8C39A">' + hoursFor(emp.id) + 'h</strong></td></tr>';
+    }).join('');
+    document.getElementById('hours-table').innerHTML =
+      '<thead><tr><th>Employee</th><th>Role</th><th>Shifts</th><th>Total hours</th></tr></thead><tbody>' + rows + '</tbody>';
+  }
+
+  /* ---------- Employee view ---------- */
+  function renderEmployeeView() {
+    var sel = document.getElementById('emp-select');
+    if (!sel.options.length) {
+      sel.innerHTML = state.employees.map(function (e) {
+        return '<option value="' + e.id + '">' + e.name + ' (' + e.role + ')</option>';
+      }).join('');
+      sel.value = state.currentEmployeeId;
+    }
+    var emp = empById(state.currentEmployeeId);
+    if (!emp) return;
+    document.getElementById('emp-name').textContent = emp.name;
+    document.getElementById('emp-hours-label').textContent = emp.role + ' · ' + hoursFor(emp.id) + ' hours scheduled this week';
+    document.getElementById('emp-shifts').innerHTML = state.schedule[emp.id].map(function (s, day) {
+      var action = s !== 'Off'
+        ? '<button type="button" class="btn btn-ghost btn-small" data-cover-req="' + day + '">Request cover</button>' : '';
+      return '<div class="shift-row"><div><b>' + DAYS[day] + '</b><span>' + s + (s !== 'Off' ? ' · ' + SHIFT_DEFS[s].time : '') + '</span></div>' + action + '</div>';
+    }).join('');
+    document.getElementById('emp-shifts').querySelectorAll('[data-cover-req]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var day = +btn.getAttribute('data-cover-req');
+        state.requests.unshift({ id: uid(), type: 'cover', fromId: emp.id, day: day, shift: state.schedule[emp.id][day], coverId: null, status: 'pending' });
+        persist(); renderRequests();
+        notify(emp.name + ' requested cover for the ' + state.schedule[emp.id][day] + ' shift on ' + DAYS[day] + '.');
+        toast('Cover request sent to the manager queue.');
+      });
+    });
+    var av = document.getElementById('emp-availability');
+    av.innerHTML = dayChips(emp.id); bindChips(av);
+    var others = state.employees.filter(function (e) { return e.id !== emp.id; });
+    document.getElementById('emp-trade').innerHTML =
+      '<select id="trade-with" aria-label="Trade with employee" style="background:#1A1A24;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:.55rem">' +
+      others.map(function (e) { return '<option value="' + e.id + '">' + e.name + '</option>'; }).join('') + '</select>' +
+      '<select id="trade-day" aria-label="Trade day" style="background:#1A1A24;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:.55rem">' +
+      DAYS.map(function (d, i) { return '<option value="' + i + '">' + d + '</option>'; }).join('') + '</select>' +
+      '<button type="button" class="btn btn-primary" id="trade-submit">Propose trade</button>';
+    document.getElementById('trade-submit').addEventListener('click', function () {
+      var withId = document.getElementById('trade-with').value;
+      var day = +document.getElementById('trade-day').value;
+      state.requests.unshift({
+        id: uid(), type: 'trade', fromId: emp.id, day: day,
+        shift: state.schedule[emp.id][day], tradeWithId: withId,
+        tradeShift: state.schedule[withId][day], status: 'pending'
+      });
+      persist(); renderRequests();
+      notify(emp.name + ' proposed a trade with ' + empById(withId).name + ' on ' + DAYS[day] + '.');
+      toast('Trade proposal sent to the manager queue.');
+    });
+  }
+
+  /* ---------- Status / notifications / roles ---------- */
+  function renderStatus() {
+    var pill = document.getElementById('publish-status');
+    pill.textContent = state.published ? 'Published' : 'Draft';
+    pill.className = 'status-pill ' + (state.published ? 'published' : 'draft');
+    document.getElementById('publish-btn').textContent = state.published ? 'Republish schedule' : 'Publish schedule';
+  }
+  function renderNotifications() {
+    document.getElementById('notifications-list').innerHTML = state.notifications.map(function (n) {
+      var when = new Date(n.at).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      return '<li>' + n.text.replace(/</g, '') + '<time>' + when + '</time></li>';
+    }).join('');
+  }
+  function setRole(role) {
+    document.getElementById('manager-view').classList.toggle('hidden', role !== 'manager');
+    document.getElementById('employee-view').classList.toggle('hidden', role !== 'employee');
+    document.getElementById('role-manager').classList.toggle('active', role === 'manager');
+    document.getElementById('role-employee').classList.toggle('active', role === 'employee');
+  }
+
+  /* ---------- Wire up ---------- */
+  load();
+  renderSchedule(); renderAvailability(); renderRequests(); renderHours(); renderEmployeeView(); renderStatus(); renderNotifications();
+  document.getElementById('role-manager').addEventListener('click', function () { setRole('manager'); });
+  document.getElementById('role-employee').addEventListener('click', function () { setRole('employee'); });
+  document.getElementById('emp-select').addEventListener('change', function () {
+    state.currentEmployeeId = this.value; persist(); renderEmployeeView();
+  });
+  document.getElementById('publish-btn').addEventListener('click', function () {
+    state.published = true; persist(); renderStatus();
+    var monday = mondayOfWeek(new Date());
+    notify('Schedule published for week of ' + fmt(monday) + '. Employees can now view their shifts.');
+    toast('Schedule published. Employees notified (demo log).');
+  });
+  document.getElementById('reset-btn').addEventListener('click', function () {
+    state = seed(); persist();
+    document.getElementById('emp-select').innerHTML = '';
+    renderSchedule(); renderAvailability(); renderRequests(); renderHours(); renderEmployeeView(); renderStatus(); renderNotifications();
+    toast('Demo data reset.');
+  });
+})();
+</script>
+</body>
+</html>
