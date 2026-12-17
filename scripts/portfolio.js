@@ -74,7 +74,7 @@
          marked pending until verified from the project source. */
       title: 'Minerva Website',
       categoryLabel: 'Web Development',
-      description: 'A restaurant website for Minerva Chettinadu Mess featuring its signature Chettinad menu, heritage story, and contact details with location, map and dining hours.',
+      description: 'A multi-page restaurant website for Minerva Chettinadu Mess, showcasing its authentic Chettinad cuisine, signature dishes, culinary heritage and restaurant information.',
       tech: ['HTML5', 'CSS3'],
       architecture: ['Homepage', 'Menu page', 'Heritage page', 'Contact Us page'],
       private: true,
@@ -87,21 +87,23 @@
         { src: 'images/Screenshot 2026-12-17 062238.png', alt: 'Minerva Website Contact Us page with location, map, phone, email and dining hours', caption: 'Contact Us page — location, map, phone, email and dining hours.' }
       ],
       customSections: [
-        { icon: 'description', title: 'Project Overview', text: 'Minerva Website is the website for Minerva Chettinadu Mess, a Chettinad restaurant. The homepage hero presents its authentic Chettinad flavours, and dedicated Menu, Heritage and Contact Us pages present the food menu, the restaurant’s story, and how to reach and order from the mess.' },
-        { icon: 'problem', title: 'Problem Statement', text: 'Restaurants need a clear web presence where guests can quickly explore the menu, understand the kitchen’s heritage, and find the location, contact details, map and dining hours before visiting or ordering.' },
-        { icon: 'lightbulb', title: 'Solution', text: 'The website presents the restaurant across four pages: a homepage hero, a Menu page with lunch and dinner items and prices, a Heritage page telling the story of Chettinad cooking, and a Contact Us page with address, map, phone, email and dining hours, plus an Order Online entry point in the header.' },
-        { icon: 'checklist', title: 'Key Features', items: [
-          'Homepage hero showcasing authentic Chettinad flavours and the restaurant identity',
-          'Menu page with lunch and dinner menus, dishes and prices',
-          'Heritage page presenting the story and traditions of Chettinad cooking',
-          'Contact Us page with mess location, map, phone, email and dining hours',
-          'Order Online action in the site header'
-        ] },
+        { icon: 'description', title: 'Project Overview', html: '<p>Minerva Website is a restaurant website developed for Minerva Chettinadu Mess. It serves as the restaurant’s online presence, allowing visitors to explore its food menu, discover its Chettinad culinary heritage and access important restaurant information.</p><p style="margin-top:0.7rem">The website is organized into four main pages: Home, Menu, Heritage and Contact Us, providing visitors with a convenient way to learn about the restaurant and its offerings.</p>' },
+        { icon: 'flag', title: 'Website Purpose', html: '<p>The primary purpose of this website is to present Minerva Chettinadu Mess online and help customers:</p><ul style="margin-top:0.6rem"><li>Discover the restaurant and its authentic Chettinad cuisine.</li><li>Explore available lunch and dinner dishes with prices.</li><li>Learn about the restaurant’s culinary heritage.</li><li>Find the restaurant’s location and directions.</li><li>Access phone, email and dining-hour information.</li><li>Navigate to the online ordering option.</li></ul>' },
+        { icon: 'restaurant_menu', title: 'Website Pages & Functionality', html: '<p><strong style="color:#fff">Home Page</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Restaurant introduction and branding.</li><li>Hero section highlighting authentic Chettinad flavours.</li><li>Navigation to the main website sections.</li><li>Order Online entry point.</li></ul><p><strong style="color:#fff">Menu Page</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Dedicated lunch and dinner menus.</li><li>Food items with descriptions and prices.</li><li>Visual presentation of signature dishes.</li></ul><p><strong style="color:#fff">Heritage Page</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Story of Chettinad cuisine.</li><li>Restaurant heritage and culinary traditions.</li><li>Supporting food and heritage imagery.</li></ul><p><strong style="color:#fff">Contact Us Page</strong></p><ul style="margin-top:0.4rem"><li>Restaurant address and location.</li><li>Map and directions.</li><li>Phone number and email.</li><li>Dining hours and visitor information.</li></ul>' },
         { icon: 'code', title: 'Technology Stack', type: 'tech' },
-        { icon: 'account_tree', title: 'Architecture', type: 'architecture' },
+        { icon: 'account_tree', title: 'Website Architecture', type: 'architecture' },
+        { icon: 'palette', title: 'Design & User Experience', text: 'Restaurant-focused visual identity with food and heritage photography, consistent navigation across pages, clear presentation of menu items and restaurant details, responsive layouts for supported screen sizes, and easy access to restaurant contact and ordering information.' },
         { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
-        { icon: 'build', title: 'Development Challenges', text: 'To be documented from the real Minerva implementation once its source material is available.' },
-        { icon: 'emoji_events', title: 'Results', text: 'The delivered website presents Minerva Chettinadu Mess across Home, Menu, Heritage and Contact Us pages, giving visitors the menu, heritage story and complete contact and dining-hours information in one place. No business metrics are claimed here.' },
+        { icon: 'build', title: 'Development Details', text: 'Developed as a static multi-page website using HTML5 and CSS3. Each page has a dedicated purpose while maintaining consistent branding, navigation and visual presentation.' },
+        { icon: 'emoji_events', title: 'Project Deliverables', items: [
+          'Complete four-page restaurant website',
+          'Homepage with restaurant introduction',
+          'Dedicated digital menu',
+          'Heritage and restaurant information page',
+          'Contact page with location and dining details',
+          'Online ordering entry point',
+          'Responsive website presentation'
+        ] },
         { icon: 'source', title: 'GitHub Repository', type: 'repo' }
       ]
     },
