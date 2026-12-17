@@ -213,6 +213,12 @@
     if (!openBackdrop) return;
     if (e.key === 'Escape') {
       e.preventDefault();
+      /* In the Minerva enlarged preview, Escape returns to the 2x2 grid
+         instead of closing the whole gallery. */
+      if (openBackdrop === galleryBackdrop && galleryState.slug === 'minerva-website' && galleryState.mode === 'single') {
+        showGalleryGrid();
+        return;
+      }
       closeModal();
       return;
     }
@@ -291,7 +297,9 @@
   var galleryCounter = document.getElementById('gallery-counter');
   var galleryStage = document.getElementById('gallery-stage');
   var galleryThumbs = document.getElementById('gallery-thumbs');
-  var galleryState = { slug: null, index: 0 };
+  var galleryGrid = document.getElementById('gallery-grid');
+  var galleryBack = document.getElementById('gallery-back');
+  var galleryState = { slug: null, index: 0, mode: 'single' };
 
   function renderGallery() {
     var project = PROJECTS[galleryState.slug];
@@ -326,6 +334,59 @@
     });
   }
 
+  /* Minerva opens in an all-images 2x2 grid; clicking a cell shows the
+     enlarged single-image preview (existing renderGallery behaviour). */
+  function renderGalleryGrid() {
+    var project = PROJECTS[galleryState.slug];
+    if (!project) return;
+    galleryGrid.innerHTML = '';
+    project.images.forEach(function (img, i) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pf-gallery__grid-item';
+      btn.setAttribute('aria-label', 'Enlarge image ' + (i + 1) + ': ' + img.caption);
+      var cellImg = document.createElement('img');
+      cellImg.onerror = function () {
+        this.onerror = null;
+        if (img.src.indexOf('images/') === 0) this.src = '/' + img.src;
+      };
+      cellImg.src = img.src;
+      cellImg.alt = img.alt;
+      /* The homepage screenshot is a tall full-page capture; centre-crop
+         it so its grid cell shows the page body, not a duplicate hero. */
+      if (img.src.indexOf('minerva-homepage') !== -1) cellImg.style.objectPosition = 'center center';
+      btn.appendChild(cellImg);
+      btn.addEventListener('click', function () {
+        galleryState.index = i;
+        showGalleryPreview();
+      });
+      galleryGrid.appendChild(btn);
+    });
+  }
+
+  function showGalleryGrid() {
+    var project = PROJECTS[galleryState.slug];
+    if (!project) return;
+    galleryState.mode = 'grid';
+    galleryStage.classList.add('is-grid');
+    galleryStage.classList.remove('is-zoomed');
+    galleryGrid.classList.add('is-open');
+    galleryBack.classList.remove('is-visible');
+    galleryThumbs.style.display = 'none';
+    galleryTitle.textContent = project.title;
+    galleryCaption.textContent = 'All ' + project.images.length + ' screenshots — select an image to enlarge.';
+    galleryCounter.textContent = project.images.length + ' screenshots';
+  }
+
+  function showGalleryPreview() {
+    galleryState.mode = 'single';
+    galleryStage.classList.remove('is-grid');
+    galleryGrid.classList.remove('is-open');
+    galleryThumbs.style.display = '';
+    if (galleryState.slug === 'minerva-website') galleryBack.classList.add('is-visible');
+    renderGallery();
+  }
+
   function openGallery(slug, index) {
     if (!PROJECTS[slug]) return;
     if (openBackdrop && openBackdrop !== galleryBackdrop) closeModal();
@@ -349,18 +410,25 @@
       btn.addEventListener('click', function () { galleryState.index = i; renderGallery(); });
       galleryThumbs.appendChild(btn);
     });
-    renderGallery();
+    if (slug === 'minerva-website' && !index) {
+      renderGalleryGrid();
+      showGalleryGrid();
+    } else {
+      showGalleryPreview();
+    }
     openModal(galleryBackdrop);
     setUrlParam('gallery', slug);
   }
 
   function stepGallery(dir) {
+    if (galleryState.mode === 'grid') return;
     galleryState.index += dir;
     renderGallery();
   }
 
   var prevBtn = document.getElementById('gallery-prev');
   var nextBtn = document.getElementById('gallery-next');
+  if (galleryBack) galleryBack.addEventListener('click', showGalleryGrid);
   if (prevBtn) prevBtn.addEventListener('click', function () { stepGallery(-1); });
   if (nextBtn) nextBtn.addEventListener('click', function () { stepGallery(1); });
   if (galleryImg) galleryImg.addEventListener('click', function () {
