@@ -39,16 +39,6 @@ body.pf-body {
   text-align: center;
 }
 
-.pf-hero::after {
-  content: '';
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  height: 120px;
-  z-index: 0;
-  background: linear-gradient(180deg, transparent 0%, var(--pf-bg) 100%);
-  pointer-events: none;
-}
-
 .pf-hero > .relative { z-index: 1; }
 
 .pf-hero__waves {
