@@ -45,7 +45,7 @@
     },
     'dr-screening-ai': {
       title: 'DR-Screening-AI',
-      categoryLabel: 'AI / Healthcare',
+      categoryLabel: 'AI / Machine Learning',
       description: 'AI-powered diabetic retinopathy screening solution with explainable predictions and a mobile application.',
       tech: ['Python', 'MATLAB', 'Flutter'],
       private: false,
@@ -57,15 +57,15 @@
         'Retinal image screening with an AI model',
         'Explainable predictions accompanying each result',
         'Mobile application built with Flutter',
-        'Screening-result view designed for quick review'
+        'Screening-result view designed for quick review',
+        'Structured workstation flow: Quality, Retina and Lesions checks, Explainability, Doctor Review and Report steps'
       ],
       architecture: ['Flutter mobile app', 'Retinal image input & preprocessing', 'Python screening model (MATLAB modelling)', 'Explainable result view'],
       challenges: 'Two challenges shaped the design: making the prediction explainable rather than a bare label, and handling retinal images of varying quality through a mobile capture flow. The application had to keep the screening result understandable for non-specialist users without oversimplifying it.',
       results: 'Delivered an end-to-end screening experience — retinal image in, explainable screening result out — across a Python/MATLAB model pipeline and a Flutter mobile application.',
+      shotsNote: 'Screenshot of the NETRIKAN-AI workstation from the live DR-Screening-AI application.',
       images: [
-        { src: 'assets/projects/dr-screening-ai/cover.png', alt: 'Placeholder for the DR-Screening-AI retinal screening interface', caption: 'DR-Screening-AI — screening interface overview (temporary placeholder, replace with the actual screenshot).' },
-        { src: 'assets/projects/dr-screening-ai/mobile-home.png', alt: 'Placeholder for the DR-Screening-AI mobile application home screen', caption: 'Mobile application home screen (temporary placeholder, replace with the actual screenshot).' },
-        { src: 'assets/projects/dr-screening-ai/screening-result.png', alt: 'Placeholder for a DR-Screening-AI screening result with explainable prediction', caption: 'Screening result with explainable prediction (temporary placeholder, replace with the actual screenshot).' }
+        { src: 'images/drai1.png', alt: 'NETRIKAN-AI workstation for retinal image screening with Quality, Retina, Lesions and Explainability steps', caption: 'NETRIKAN-AI workstation — retinal acquisition with Quality, Retina, Lesions and Explainability analysis steps.' }
       ]
     },
     'minerva-website': {
@@ -144,26 +144,32 @@
       ]
     },
     'abc-app': {
-      /* No ABC App source code, screenshots or documentation exist in this
-         repository yet, so nothing about ABC App is claimed here. Every
-         section below is a clearly identified placeholder to be completed
-         from the actual implementation once materials are provided. */
+      /* One real ABC App screenshot (images/abc1.png) is available.
+         Sections describe only what that screenshot shows; technology,
+         architecture, challenges and results remain clearly marked
+         pending until the project source material is provided. */
       title: 'ABC App',
       categoryLabel: 'App Development',
-      description: 'App development project delivered by Effelix AI Innovations. Full description to be added once ABC App project materials are provided.',
+      description: 'A farmer-focused livestock care app to track animal health records, prescriptions and guides for cows and buffalo, with quick MRL risk checks.',
       tech: [],
       private: false,
       github: null,
+      shotsNote: 'Screenshot from the live ABC App (farmer home screen).',
       images: [
-        { src: 'assets/projects/abc-app/cover.png', alt: 'ABC App — temporary screenshot placeholder', caption: 'ABC App — overview (temporary placeholder, replace with the actual screenshot).' },
-        { src: 'assets/projects/abc-app/app-screen-01.png', alt: 'ABC App application screen — temporary screenshot placeholder', caption: 'Application screen (temporary placeholder — actual ABC App screenshot to be provided).' },
-        { src: 'assets/projects/abc-app/app-screen-02.png', alt: 'ABC App application screen — temporary screenshot placeholder', caption: 'Application screen (temporary placeholder — actual ABC App screenshot to be provided).' }
+        { src: 'images/abc1.png', alt: 'ABC App farmer home screen showing healthy and attention animal counts, quick actions and cow and buffalo cards', caption: 'ABC App home screen — herd health summary, quick actions and animal cards.' }
       ],
       customSections: [
-        { icon: 'description', title: 'Project Overview', text: 'Documentation pending. No ABC App source code, screenshots or project documentation were found in this repository when this portfolio entry was created, so this case study intentionally makes no claims about the project yet. Once the actual ABC App materials are provided, this section will describe its purpose and business domain from the implementation itself.' },
-        { icon: 'problem', title: 'Problem Statement', text: 'To be documented from the actual ABC App implementation once its source code and project materials are available. No problem statement is claimed here in the meantime.' },
-        { icon: 'lightbulb', title: 'Solution', text: 'To be documented once the ABC App implementation can be inspected. This section will describe the delivered solution only, based on verified functionality.' },
-        { icon: 'checklist', title: 'Key Features', items: ['Feature documentation pending — completed features will be listed here only after verification against the actual ABC App source code and screenshots.'] },
+        { icon: 'description', title: 'Project Overview', text: 'ABC App is a farmer-focused mobile application for livestock care. Its home screen welcomes the farmer, shows online status and notifications, and summarizes the herd at a glance with Healthy and Attention counts before listing animals and recent records.' },
+        { icon: 'problem', title: 'Problem Statement', text: 'Farmers managing cattle and buffalo need a simple way to keep track of animal health, prescriptions and past records, and to spot animals that need attention. Scattering this information across paper notes and memory makes follow-up care and medicine use hard to manage.' },
+        { icon: 'lightbulb', title: 'Solution', text: 'The app puts the herd on one home screen: healthy/attention summary counts, quick actions for new records, prescriptions, guides and MRL risk checks, animal cards for cows and buffalo, and a recent-records feed — with QR code, analysis and profile sections in the bottom navigation.' },
+        { icon: 'checklist', title: 'Key Features', items: [
+          'Herd health summary with Healthy and Attention counts',
+          'Quick actions: New record, Prescription, Guides and MRL Risk',
+          'Animal cards grouped by type (Cow and Buffalo) with per-type counts',
+          'Recent records feed on the home screen',
+          'Bottom navigation for Home, QR code access, Analysis and Profile',
+          'Online status indicator and notification bell'
+        ] },
         { icon: 'code', title: 'Technology Stack', type: 'tech' },
         { icon: 'account_tree', title: 'Architecture', type: 'architecture' },
         { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
@@ -296,6 +302,10 @@
     'images/wishme2.png',
     'images/wishme3.png'
   ];
+  var abcDrImages = [
+    'images/abc1.png',
+    'images/drai1.png'
+  ];
   function preloadImages(list) {
     list.forEach(function (src) {
       var preloaded = new Image();
@@ -311,6 +321,7 @@
   preloadImages(minervaImages);
   preloadImages(avengersImages);
   preloadImages(wishmeImages);
+  preloadImages(abcDrImages);
 
   /* ================= Gallery modal ================= */
   var galleryBackdrop = document.getElementById('gallery-modal');

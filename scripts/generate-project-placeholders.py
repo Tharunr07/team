@@ -105,19 +105,10 @@ PROJECTS = [
         ("homepage.png", "Avengers Holidays", "Homepage and tour package browsing"),
         ("admin-dashboard.png", "Admin Dashboard", "Destination and package management"),
     ]),
-    ("dr-screening-ai", (109, 40, 217), [
-        ("cover.png", "DR-Screening-AI", "Retinal screening interface overview"),
-        ("mobile-home.png", "Mobile Application", "Screening home screen (Flutter)"),
-        ("screening-result.png", "Screening Result", "Explainable prediction view"),
-    ]),
     # Minerva: real screenshots captured from the live site now live in
     # images/minerva-*.png (exactly 4) — intentionally NOT generated here.
-    # ABC App: no source material in this repo yet — placeholders only.
-    ("abc-app", (124, 58, 237), [
-        ("cover.png", "ABC App", "Application project - overview"),
-        ("app-screen-01.png", "ABC App", "Application screen (placeholder - actual screenshot to be provided)"),
-        ("app-screen-02.png", "ABC App", "Application screen (placeholder - actual screenshot to be provided)"),
-    ]),
+    # ABC App / DR-Screening-AI: real screenshots supplied by the owner
+    # live in images/abc1.png and images/drai1.png — not generated here.
     # NOTE: staff-scheduling-app is intentionally NOT generated here.
     # Its portfolio images are real screenshots of the working prototype
     # in apps/staff-scheduling/, captured from the running app.
