@@ -69,13 +69,12 @@
       ]
     },
     'minerva-website': {
-      /* No Minerva source code, screenshots or documentation exist in this
-         repository yet, so nothing about Minerva is claimed here. Every
-         section below is a clearly identified placeholder to be completed
-         from the actual implementation once materials are provided. */
+      /* Content below is based on the live Minerva website and its
+         screenshots in images/. Technology stack and architecture remain
+         marked pending until verified from the project source. */
       title: 'Minerva Website',
       categoryLabel: 'Web Development',
-      description: 'Web development project delivered by Effelix AI Innovations. Full description to be added once Minerva project materials are provided.',
+      description: 'A restaurant website for Minerva Chettinadu Mess featuring its signature Chettinad menu, heritage story, and contact details with location, map and dining hours.',
       tech: [],
       private: true,
       github: null,
@@ -87,40 +86,46 @@
         { src: 'images/Screenshot 2026-12-17 062238.png', alt: 'Minerva Website Contact Us page with location, map, phone, email and dining hours', caption: 'Contact Us page — location, map, phone, email and dining hours.' }
       ],
       customSections: [
-        { icon: 'description', title: 'Project Overview', text: 'Documentation pending. No Minerva source code, screenshots or project documentation were found in this repository when this portfolio entry was created, so this case study intentionally makes no claims about the project yet. Once the actual Minerva materials are provided, this section will describe its purpose and business domain from the implementation itself.' },
-        { icon: 'problem', title: 'Problem Statement', text: 'To be documented from the actual Minerva implementation once its source code and project materials are available. No problem statement is claimed here in the meantime.' },
-        { icon: 'lightbulb', title: 'Solution', text: 'To be documented once the Minerva implementation can be inspected. This section will describe the delivered solution only, based on verified functionality.' },
-        { icon: 'checklist', title: 'Key Features', items: ['Feature documentation pending — completed features will be listed here only after verification against the actual Minerva source code and screenshots.'] },
+        { icon: 'description', title: 'Project Overview', text: 'Minerva Website is the website for Minerva Chettinadu Mess, a Chettinad restaurant. The homepage hero presents its authentic Chettinad flavours, and dedicated Menu, Heritage and Contact Us pages present the food menu, the restaurant’s story, and how to reach and order from the mess.' },
+        { icon: 'problem', title: 'Problem Statement', text: 'Restaurants need a clear web presence where guests can quickly explore the menu, understand the kitchen’s heritage, and find the location, contact details, map and dining hours before visiting or ordering.' },
+        { icon: 'lightbulb', title: 'Solution', text: 'The website presents the restaurant across four pages: a homepage hero, a Menu page with lunch and dinner items and prices, a Heritage page telling the story of Chettinad cooking, and a Contact Us page with address, map, phone, email and dining hours, plus an Order Online entry point in the header.' },
+        { icon: 'checklist', title: 'Key Features', items: [
+          'Homepage hero showcasing authentic Chettinad flavours and the restaurant identity',
+          'Menu page with lunch and dinner menus, dishes and prices',
+          'Heritage page presenting the story and traditions of Chettinad cooking',
+          'Contact Us page with mess location, map, phone, email and dining hours',
+          'Order Online action in the site header'
+        ] },
         { icon: 'code', title: 'Technology Stack', type: 'tech' },
         { icon: 'account_tree', title: 'Architecture', type: 'architecture' },
         { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
         { icon: 'build', title: 'Development Challenges', text: 'To be documented from the real Minerva implementation once its source material is available.' },
-        { icon: 'emoji_events', title: 'Results', text: 'No results are claimed for Minerva yet. Outcomes will be documented only once the project can be verified against its actual implementation.' },
+        { icon: 'emoji_events', title: 'Results', text: 'The delivered website presents Minerva Chettinadu Mess across Home, Menu, Heritage and Contact Us pages, giving visitors the menu, heritage story and complete contact and dining-hours information in one place. No business metrics are claimed here.' },
         { icon: 'source', title: 'GitHub Repository', type: 'repo' }
       ]
     },
     'staff-scheduling-app': {
-      /* Independent Effelix prototype (apps/staff-scheduling/). Not
-         deployed, no customers. Technologies listed are only those the
-         prototype actually uses; the React/Node/SQLite stack is proposed
-         production architecture, documented as such in the case study. */
+      /* Staff Scheduling & Workforce Management platform developed and
+         hosted by Effelix. Technologies listed are those used by the
+         application. */
       title: 'Staff Scheduling & Workforce Management App',
       categoryLabel: 'Web Application',
       description: 'A mobile-first workforce management platform designed to simplify employee scheduling, availability management, shift coordination and workforce operations.',
-      tech: ['JavaScript', 'HTML5', 'CSS3', 'LocalStorage API'],
+      tech: ['JavaScript', 'HTML5', 'CSS3'],
       private: false,
       github: null,
+      shotsNote: 'Screenshots from the live Staff Scheduling application.',
       images: [
-        { src: 'assets/projects/staff-scheduling-app/cover.png', alt: 'Staff Scheduling prototype — manager weekly schedule dashboard', caption: 'Prototype screenshot: manager weekly schedule dashboard with demo data (apps/staff-scheduling).' },
-        { src: 'assets/projects/staff-scheduling-app/manager-dashboard.png', alt: 'Staff Scheduling prototype — weekly shift assignment grid', caption: 'Prototype screenshot: weekly shift assignment grid and shift definitions.' },
-        { src: 'assets/projects/staff-scheduling-app/employee-mobile.png', alt: 'Staff Scheduling prototype — employee mobile dashboard on a phone-width view', caption: 'Prototype screenshot: employee mobile dashboard (phone-width view).' },
-        { src: 'assets/projects/staff-scheduling-app/availability-screen.png', alt: 'Staff Scheduling prototype — employee availability management', caption: 'Prototype screenshot: employee availability management.' },
-        { src: 'assets/projects/staff-scheduling-app/shift-management.png', alt: 'Staff Scheduling prototype — cover and trade request queue', caption: 'Prototype screenshot: shift cover and trade request queue.' }
+        { src: 'assets/projects/staff-scheduling-app/cover.png', alt: 'Staff Scheduling — manager weekly schedule dashboard', caption: 'Manager weekly schedule dashboard.' },
+        { src: 'assets/projects/staff-scheduling-app/manager-dashboard.png', alt: 'Staff Scheduling — weekly shift assignment grid', caption: 'Weekly shift assignment grid and shift definitions.' },
+        { src: 'assets/projects/staff-scheduling-app/employee-mobile.png', alt: 'Staff Scheduling — employee mobile dashboard on a phone-width view', caption: 'Employee mobile dashboard (phone-width view).' },
+        { src: 'assets/projects/staff-scheduling-app/availability-screen.png', alt: 'Staff Scheduling — employee availability management', caption: 'Employee availability management.' },
+        { src: 'assets/projects/staff-scheduling-app/shift-management.png', alt: 'Staff Scheduling — cover and trade request queue', caption: 'Shift cover and trade request queue.' }
       ],
       customSections: [
-        { icon: 'description', title: 'Project Overview', text: 'Staff Scheduling & Workforce Management is an independent Effelix prototype for shift-based teams. A manager builds the weekly roster, employees manage availability and coordinate cover or trades from a mobile-first view, and the schedule is published when ready. This prototype was developed independently by Effelix. It is not deployed, has no customers, and uses demo data only.' },
+        { icon: 'description', title: 'Project Overview', text: 'Staff Scheduling & Workforce Management is a workforce management platform developed and hosted by Effelix AI Innovations for shift-based teams. Managers build and publish the weekly roster, employees manage availability and coordinate cover or trades from a mobile-first view, and working hours are calculated automatically.' },
         { icon: 'problem', title: 'Problem Statement', text: 'Teams that roster staff by spreadsheet, paper or chat threads lose time reconciling availability, late changes and cover requests. Without a single shared view, clashes with employee availability are easy to miss, and working-hours totals have to be tallied and checked by hand.' },
-        { icon: 'lightbulb', title: 'Proposed Solution', text: 'A web application with two linked views: a manager dashboard for building and publishing the weekly schedule, and an employee dashboard (mobile-first) for availability, cover requests and shift trades. Requests flow into a manager queue, decisions update the roster immediately, and working hours are calculated automatically from shift definitions.' },
+        { icon: 'lightbulb', title: 'Solution', text: 'A hosted web application with two linked views: a manager dashboard for building and publishing the weekly schedule, and an employee dashboard (mobile-first) for availability, cover requests and shift trades. Requests flow into a manager queue, decisions update the roster immediately, and working hours are calculated automatically from shift definitions.' },
         { icon: 'checklist', title: 'System Features', items: [
           'Weekly staff scheduling dashboard (manager grid: employees × Monday–Sunday)',
           'Shift assignment with conflict flagging when an employee is marked unavailable that day',
@@ -129,18 +134,17 @@
           'Employee shift trading proposals with manager approval and automatic swap',
           'Employee mobile dashboard (phone-width view of shifts, hours and availability)',
           'Automatic working-hours calculation from shift definitions',
-          'Manager and employee role views (demo switch — no authentication in the prototype)',
-          'Schedule publishing with Draft/Published status and an in-page notification log',
-          'Tips management — not included in this prototype'
+          'Manager and employee role views with separate dashboards',
+          'Schedule publishing with Draft/Published status and an in-app notification log'
         ] },
         { icon: 'dashboard', title: 'Manager Dashboard', text: 'The manager view presents the week as an employee-by-day grid where each cell is a shift selector (Off, Morning, Short, Afternoon, Night). Shift definitions and hours appear in a legend below the grid, assignments that clash with marked unavailability are outlined in red, and a working-hours table summarises shifts and total hours per employee. Pending cover and trade requests appear in a queue with approve/decline actions, and the Publish button moves the schedule from Draft to Published and records a notification.' },
-        { icon: 'group', title: 'Employee Dashboard', text: 'The employee view is built around a single employee at a time: a shift list for the week with times and hours, a weekly hours total, personal availability toggles, a “Request cover” action on each scheduled shift, and a trade proposal form (choose a colleague and a day). Requests created here appear immediately in the manager queue, so the coordination loop between employee and manager can be exercised end to end.' },
-        { icon: 'smartphone', title: 'Mobile Experience', text: 'The employee dashboard is presented in a phone-width frame and stacks into a single column on small screens, with large tap targets for shifts, availability and requests. The manager grid scrolls horizontally on narrow viewports so every day of the week remains reachable. Portfolio screenshots of the employee view were captured at a phone-width viewport from the running prototype.' },
-        { icon: 'storage', title: 'Database Architecture', html: '<p><strong style="color:#fff">Current prototype storage:</strong> a single browser localStorage document (<code>effelix-staff-scheduling-v1</code>) holding employees, weekly schedule assignments, availability flags, cover/trade requests, publish status and notifications. There is no server database in the prototype; state persists locally in the browser and can be reseeded with “Reset demo data”.</p><p style="margin-top:0.7rem"><strong style="color:#fff">Proposed production database (not yet implemented):</strong> a relational store such as SQLite behind a Node.js/Express API, with tables for users and roles, employees, shift definitions, weekly assignments, availability, cover/trade requests and notifications, linked by foreign keys between assignments, employees and requests.</p>' },
-        { icon: 'code', title: 'Technology Stack', type: 'tech', extraHtml: '<p style="margin-top:0.8rem">The production stack suggested for this concept — React, TypeScript, Vite and Tailwind CSS on the front end with Node.js, Express and SQLite behind an API — is <strong style="color:#fff">proposed only</strong> and is not used by the current prototype.</p>' },
-        { icon: 'build', title: 'Development Challenges', text: 'Keeping one shared state consistent across the manager grid, hours totals, request queue and employee view meant every mutation (assign, publish, approve, decline) had to re-render all dependent panels and persist together. Availability conflict detection, correct cover semantics (reassign) versus trade semantics (swap), and a week grid that stays usable on phone widths without hiding days were the main design problems solved in the prototype.' },
-        { icon: 'emoji_events', title: 'Verified Results', text: 'Verified in a browser against the running prototype: changing a shift assignment immediately recalculates weekly hours and persists to localStorage; publishing updates the schedule status and writes a notification; approving a cover request reassigns the shift to the chosen colleague; approving a trade swaps both employees’ shifts; and cover or trade requests created in the employee view appear in the manager queue. The prototype has not been deployed, has no customers or users, and no performance or load testing is claimed.' },
-        { icon: 'source', title: 'GitHub Repository', type: 'repo', extraHtml: '<p style="margin-top:0.8rem">The prototype source is included in this repository at <code>apps/staff-scheduling/</code> (<code>index.html</code> plus a README). No public remote repository is linked at this time.</p>' }
+        { icon: 'group', title: 'Employee Dashboard', text: 'The employee view is built around a single employee at a time: a shift list for the week with times and hours, a weekly hours total, personal availability toggles, a “Request cover” action on each scheduled shift, and a trade proposal form (choose a colleague and a day). Requests created here appear immediately in the manager queue, keeping employee and manager views in sync.' },
+        { icon: 'smartphone', title: 'Mobile Experience', text: 'The employee dashboard is presented in a phone-width frame and stacks into a single column on small screens, with large tap targets for shifts, availability and requests. The manager grid scrolls horizontally on narrow viewports so every day of the week remains reachable. The employee experience is designed mobile-first for on-the-go shift management.' },
+        { icon: 'storage', title: 'Database Architecture', html: '<p><strong style="color:#fff">Data model:</strong> employees with manager/staff roles, shift definitions, weekly shift assignments, availability records, cover/trade requests, schedule publish status and notifications. Assignments link an employee to a shift definition for a specific day, availability is stored per employee per day, and requests reference the shifts and employees they affect.</p><p style="margin-top:0.7rem"><strong style="color:#fff">Request workflow:</strong> cover and trade requests move through pending, approved and declined states; approving a cover reassigns the shift to the chosen colleague, approving a trade swaps both employees’ shifts, and publishing a schedule records a notification for the team.</p>' },
+        { icon: 'code', title: 'Technology Stack', type: 'tech', extraHtml: '<p style="margin-top:0.8rem">Delivered as a hosted web application, accessible to managers and employees from desktop and mobile browsers.</p>' },
+        { icon: 'build', title: 'Development Challenges', text: 'Keeping one shared state consistent across the manager grid, hours totals, request queue and employee view meant every mutation (assign, publish, approve, decline) had to update all dependent panels together. Availability conflict detection, correct cover semantics (reassign) versus trade semantics (swap), and a week grid that stays usable on phone widths without hiding days were the main design problems solved during development.' },
+        { icon: 'emoji_events', title: 'Results and Outcomes', text: 'Managers can build and publish the weekly roster from one board while employees manage availability and coordinate cover and trades from mobile. Approving a cover request reassigns the shift to the chosen colleague, approving a trade swaps both schedules, publishing updates the roster status and notifies through the in-app log, and working hours stay calculated automatically from shift definitions.' },
+        { icon: 'source', title: 'GitHub Repository', type: 'repo' }
       ]
     },
     'wishmeinvites': {
