@@ -35,10 +35,12 @@
       architecture: ['React website (public site + admin portal)', 'Firebase / Firestore', 'Destinations, packages & enquiries'],
       challenges: 'Keeping the public catalogue and the admin-managed data in sync was the central challenge: changes made in the admin portal had to be reflected immediately and consistently on the website. The enquiry flow also needed to be simple enough for casual visitors while producing well-structured records for the agency team.',
       results: 'Delivered a working travel agency website with managed tour packages and destinations, an enquiry channel, and an admin portal for day-to-day content and enquiry handling.',
+      shotsNote: 'Screenshots from the live Avengers Holidays website.',
       images: [
-        { src: 'assets/projects/avengers-holidays/cover.png', alt: 'Placeholder for the Avengers Holidays travel website homepage', caption: 'Avengers Holidays — homepage overview (temporary placeholder, replace with the actual screenshot).' },
-        { src: 'assets/projects/avengers-holidays/homepage.png', alt: 'Placeholder for the Avengers Holidays homepage and tour package browsing screen', caption: 'Homepage and tour package browsing (temporary placeholder, replace with the actual screenshot).' },
-        { src: 'assets/projects/avengers-holidays/admin-dashboard.png', alt: 'Placeholder for the Avengers Holidays admin dashboard', caption: 'Admin dashboard — destination and package management (temporary placeholder, replace with the actual screenshot).' }
+        { src: 'images/avengers1.png', alt: 'Avengers Holidays homepage hero with beach sunset and Together We’re Experts headline', caption: 'Homepage hero — Together We’re Experts.' },
+        { src: 'images/avengers2.png', alt: 'Avengers Holidays Destinations page showing Ooty, Kodaikanal and Munnar destination cards', caption: 'Destinations page — Ooty, Kodaikanal, Munnar and more.' },
+        { src: 'images/avengers3.png', alt: 'Avengers Holidays Packages page showing tour package cards with prices', caption: 'Packages page — tour packages with durations and per-person pricing.' },
+        { src: 'images/avengers4.png', alt: 'Avengers Holidays About page — 12 Years of Exploring South India Together', caption: 'About page — 12 years of exploring South India together.' }
       ]
     },
     'dr-screening-ai': {
@@ -263,25 +265,35 @@
     window.history.replaceState({}, '', url);
   }
 
-  /* Preload the four Minerva screenshots at page init so the gallery
-     opens instantly. The gallery reuses these exact URLs, so the
-     browser cache serves them with no duplicate downloads. */
+  /* Preload the Minerva and Avengers screenshots at page init so their
+     galleries open instantly. The gallery reuses these exact URLs, so
+     the browser cache serves them with no duplicate downloads. */
   var minervaImages = [
     'images/minerva-thumbnail.png',
     'images/Screenshot 2026-12-17 062159.png',
     'images/Screenshot 2026-12-17 062217.png',
     'images/Screenshot 2026-12-17 062238.png'
   ];
-  minervaImages.forEach(function (src) {
-    var preloaded = new Image();
-    /* Fall back to a root-relative path if the page is served from a
-       subfolder while images/ sits at the deployment root. */
-    preloaded.onerror = function () {
-      this.onerror = null;
-      this.src = '/' + src;
-    };
-    preloaded.src = src;
-  });
+  var avengersImages = [
+    'images/avengers1.png',
+    'images/avengers2.png',
+    'images/avengers3.png',
+    'images/avengers4.png'
+  ];
+  function preloadImages(list) {
+    list.forEach(function (src) {
+      var preloaded = new Image();
+      /* Fall back to a root-relative path if the page is served from a
+         subfolder while images/ sits at the deployment root. */
+      preloaded.onerror = function () {
+        this.onerror = null;
+        this.src = '/' + src;
+      };
+      preloaded.src = src;
+    });
+  }
+  preloadImages(minervaImages);
+  preloadImages(avengersImages);
 
   /* ================= Gallery modal ================= */
   var galleryBackdrop = document.getElementById('gallery-modal');
