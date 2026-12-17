@@ -106,9 +106,9 @@
       shotsNote: 'Screenshots captured from the live Minerva website.',
       images: [
         { src: 'images/minerva-thumbnail.png', alt: 'Minerva Website homepage hero section', caption: 'Homepage hero — Authentic Flavors from the Heart of Chettinadu.' },
-        { src: 'images/minerva-homepage.png', alt: 'Minerva Website full homepage overview', caption: 'Homepage overview — the full page from hero to footer.' },
-        { src: 'images/minerva-features.png', alt: 'Minerva Website Signature Dishes menu section', caption: 'Signature Dishes — the menu section of the Minerva website.' },
-        { src: 'images/minerva-highlight.png', alt: 'Minerva Website The Art of Chettinad Culinary Mastery heritage section', caption: 'Highlight — The Art of Chettinad Culinary Mastery heritage section.' }
+        { src: 'images/minerva-menu.png', alt: 'Minerva Website Menu page showing lunch and dinner menus', caption: 'Menu page — Our Authentic Menu with lunch and dinner items.' },
+        { src: 'images/minerva-heritage.png', alt: 'Minerva Website Heritage page hero — The Soul of Chettinadu Cooking', caption: 'Heritage page — The Soul of Chettinadu Cooking.' },
+        { src: 'images/minerva-contact.png', alt: 'Minerva Website Contact Us page with location, map, phone, email and dining hours', caption: 'Contact Us page — location, map, phone, email and dining hours.' }
       ],
       customSections: [
         { icon: 'description', title: 'Project Overview', text: 'Documentation pending. No Minerva source code, screenshots or project documentation were found in this repository when this portfolio entry was created, so this case study intentionally makes no claims about the project yet. Once the actual Minerva materials are provided, this section will describe its purpose and business domain from the implementation itself.' },
@@ -274,9 +274,9 @@
      browser cache serves them with no duplicate downloads. */
   var minervaImages = [
     'images/minerva-thumbnail.png',
-    'images/minerva-homepage.png',
-    'images/minerva-features.png',
-    'images/minerva-highlight.png'
+    'images/minerva-menu.png',
+    'images/minerva-heritage.png',
+    'images/minerva-contact.png'
   ];
   minervaImages.forEach(function (src) {
     var preloaded = new Image();
@@ -352,9 +352,6 @@
       };
       cellImg.src = img.src;
       cellImg.alt = img.alt;
-      /* The homepage screenshot is a tall full-page capture; centre-crop
-         it so its grid cell shows the page body, not a duplicate hero. */
-      if (img.src.indexOf('minerva-homepage') !== -1) cellImg.style.objectPosition = 'center center';
       btn.appendChild(cellImg);
       btn.addEventListener('click', function () {
         galleryState.index = i;
