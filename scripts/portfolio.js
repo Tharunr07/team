@@ -103,7 +103,7 @@
       categoryLabel: 'Web Development',
       description: 'Web development project delivered by Effelix AI Innovations. Full description to be added once Minerva project materials are provided.',
       tech: [],
-      private: false,
+      private: true,
       github: null,
       shotsNote: 'Screenshots captured from the live Minerva website.',
       images: [
