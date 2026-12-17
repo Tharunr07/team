@@ -228,6 +228,14 @@ body.pf-body {
 
 .pf-card:hover .pf-card__media img { transform: scale(1.04); }
 
+/* Contained thumbnail: full screenshot visible, no crop or hover zoom. */
+.pf-card__media img.pf-card__img--contain {
+  object-fit: contain;
+  object-position: center;
+}
+
+.pf-card:hover .pf-card__media img.pf-card__img--contain { transform: none; }
+
 .pf-badge {
   position: absolute;
   top: 0.85rem;

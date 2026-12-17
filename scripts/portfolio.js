@@ -18,54 +18,69 @@
     'avengers-holidays': {
       title: 'Avengers Holidays',
       categoryLabel: 'Web Development',
-      description: 'A travel agency website with tour packages, destination management, enquiries, and an admin portal.',
-      tech: ['React', 'Firebase', 'Firestore'],
+      description: 'A travel agency website showcasing South Indian destinations, tour packages and travel experiences, with an administrative portal for trips, expenses and billing.',
+      tech: ['React', 'Firebase', 'Cloud Firestore', 'Firebase Storage'],
+      architecture: ['Customer-facing travel website', 'Destination and package management', 'Enquiry management', 'Admin authentication and management', 'Trips, expenses and billing', 'Firestore database', 'Firebase Storage'],
       private: true,
       github: null,
-      overview: 'Avengers Holidays is a travel agency website built to present tour packages and destinations online. Alongside the public-facing website, the project includes an admin portal so the agency team can manage destinations, packages and incoming enquiries from one place.',
-      problem: 'Travel businesses typically present packages across scattered channels and handle enquiries manually. Without a structured website and admin workflow, keeping destination and package information up to date — and responding to enquiries consistently — becomes difficult as the catalogue grows.',
-      solution: 'A React web application backed by Firebase and Firestore. The public site presents destinations and tour packages, visitors submit enquiries through the website, and a dedicated admin portal gives the agency control over destinations, packages and enquiries.',
-      features: [
-        'Tour package listings presented on the public website',
-        'Destination management through an admin portal',
-        'Structured enquiry capture from visitors',
-        'Admin dashboard for maintaining packages and destinations',
-        'Responsive layout for desktop and mobile visitors'
-      ],
-      architecture: ['React website (public site + admin portal)', 'Firebase / Firestore', 'Destinations, packages & enquiries'],
-      challenges: 'Keeping the public catalogue and the admin-managed data in sync was the central challenge: changes made in the admin portal had to be reflected immediately and consistently on the website. The enquiry flow also needed to be simple enough for casual visitors while producing well-structured records for the agency team.',
-      results: 'Delivered a working travel agency website with managed tour packages and destinations, an enquiry channel, and an admin portal for day-to-day content and enquiry handling.',
       shotsNote: 'Screenshots from the live Avengers Holidays website.',
       images: [
         { src: 'images/avengers1.png', alt: 'Avengers Holidays homepage hero with beach sunset and Together We’re Experts headline', caption: 'Homepage hero — Together We’re Experts.' },
         { src: 'images/avengers2.png', alt: 'Avengers Holidays Destinations page showing Ooty, Kodaikanal and Munnar destination cards', caption: 'Destinations page — Ooty, Kodaikanal, Munnar and more.' },
         { src: 'images/avengers3.png', alt: 'Avengers Holidays Packages page showing tour package cards with prices', caption: 'Packages page — tour packages with durations and per-person pricing.' },
         { src: 'images/avengers4.png', alt: 'Avengers Holidays About page — 12 Years of Exploring South India Together', caption: 'About page — 12 years of exploring South India together.' }
+      ],
+      customSections: [
+        { icon: 'description', title: 'Project Overview', text: 'A travel agency website for Avengers Holidays, showcasing South Indian destinations, tour packages and travel experiences. It also includes an administrative portal for managing trips, expenses and billing operations.' },
+        { icon: 'flag', title: 'Website Purpose', html: '<p>Help customers:</p><ul style="margin-top:0.6rem"><li>Explore South Indian destinations.</li><li>Browse tour packages.</li><li>View package information and pricing.</li><li>Discover travel experiences.</li><li>Submit travel enquiries.</li><li>Contact the travel agency.</li></ul><p style="margin-top:0.7rem">The admin portal supports internal travel and financial management.</p>' },
+        { icon: 'web_asset', title: 'Website Pages & Functionality', html: '<p><strong style="color:#fff">Home Page</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Travel agency introduction.</li><li>Featured destinations and packages.</li><li>Travel highlights.</li></ul><p><strong style="color:#fff">Destinations</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>South Indian destination listings.</li><li>Destination descriptions and images.</li></ul><p><strong style="color:#fff">Tour Packages</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Available packages.</li><li>Package details and pricing.</li><li>Itinerary and travel information.</li></ul><p><strong style="color:#fff">Gallery & Reviews</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Travel photographs.</li><li>Customer reviews and experiences.</li></ul><p><strong style="color:#fff">Enquiry & Contact</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Customer enquiry form.</li><li>Contact information.</li></ul><p><strong style="color:#fff">Admin Portal</strong></p><ul style="margin-top:0.4rem"><li>Trip management.</li><li>Dynamic package pricing.</li><li>Expense tracking.</li><li>Bill generation.</li><li>Administrative dashboard.</li></ul>' },
+        { icon: 'code', title: 'Technology Stack', type: 'tech' },
+        { icon: 'account_tree', title: 'Application Architecture', type: 'architecture' },
+        { icon: 'palette', title: 'Design & User Experience', html: '<ul><li>Travel-focused visual presentation.</li><li>Destination and package imagery.</li><li>Structured package information.</li><li>Responsive layouts.</li><li>Clear enquiry and contact navigation.</li><li>Organized administrative dashboard.</li></ul>' },
+        { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
+        { icon: 'build', title: 'Development Details', text: 'A travel agency platform with a customer-facing website and an administrative management system. React is used for frontend development, while Firebase services support application data and file management.' },
+        { icon: 'emoji_events', title: 'Project Deliverables', items: [
+          'Travel agency website',
+          'Destination listings',
+          'Tour package management',
+          'Customer enquiry functionality',
+          'Admin portal',
+          'Trip and expense management',
+          'Bill generation',
+          'Administrative dashboard'
+        ] },
+        { icon: 'source', title: 'GitHub Repository', type: 'repo' }
       ]
     },
     'dr-screening-ai': {
       title: 'DR-Screening-AI',
       categoryLabel: 'AI / Machine Learning',
-      description: 'AI-powered diabetic retinopathy screening solution with explainable predictions and a mobile application.',
-      tech: ['Python', 'MATLAB', 'Flutter'],
-      private: true,
-      github: null,
-      overview: 'DR-Screening-AI is an AI-powered screening solution for diabetic retinopathy. It analyses retinal images, produces a screening prediction with an explanation of the result, and is delivered through a mobile application built with Flutter.',
-      problem: 'Diabetic retinopathy screening depends on specialist review of retinal images. Where specialist capacity is limited, manual grading creates bottlenecks and delays, and a bare prediction without explanation is hard for a clinician or patient to act on with confidence.',
-      solution: 'A screening pipeline (Python, with MATLAB-based modelling work) that assesses retinal images and returns an explainable prediction. A Flutter mobile application provides the accessible front end for capturing images and viewing screening results.',
-      features: [
-        'Retinal image screening with an AI model',
-        'Explainable predictions accompanying each result',
-        'Mobile application built with Flutter',
-        'Screening-result view designed for quick review',
-        'Structured workstation flow: Quality, Retina and Lesions checks, Explainability, Doctor Review and Report steps'
-      ],
-      architecture: ['Flutter mobile app', 'Retinal image input & preprocessing', 'Python screening model (MATLAB modelling)', 'Explainable result view'],
-      challenges: 'Two challenges shaped the design: making the prediction explainable rather than a bare label, and handling retinal images of varying quality through a mobile capture flow. The application had to keep the screening result understandable for non-specialist users without oversimplifying it.',
-      results: 'Delivered an end-to-end screening experience — retinal image in, explainable screening result out — across a Python/MATLAB model pipeline and a Flutter mobile application.',
+      description: 'An AI-based diabetic retinopathy screening project using retinal fundus images, deep learning and explainability, with the DRISHTI-AI Flutter mobile application.',
+      tech: ['Python', 'MATLAB Deep Learning Toolbox', 'TensorFlow Lite', 'Flutter'],
+      architecture: ['Retinal fundus image input', 'Image processing and preparation', 'Deep learning model', 'Prediction and explainability workflow', 'Python orchestration', 'Flutter mobile application', 'TensorFlow Lite model integration'],
+      private: false,
+      github: 'https://github.com/Tharunr07/DR-Screening-AI',
       shotsNote: 'Screenshot of the NETRIKAN-AI workstation from the live DR-Screening-AI application.',
       images: [
         { src: 'images/drai1.png', alt: 'NETRIKAN-AI workstation for retinal image screening with Quality, Retina, Lesions and Explainability steps', caption: 'NETRIKAN-AI workstation — retinal acquisition with Quality, Retina, Lesions and Explainability analysis steps.' }
+      ],
+      customSections: [
+        { icon: 'description', title: 'Project Overview', text: 'An AI-based project focused on diabetic retinopathy screening using retinal fundus images. It combines deep learning, image analysis and explainability techniques. The project also includes a Flutter-based mobile application called DRISHTI-AI.' },
+        { icon: 'flag', title: 'Application Purpose', html: '<ul><li>Analyze retinal fundus images.</li><li>Identify patterns associated with diabetic retinopathy.</li><li>Present screening predictions.</li><li>Support interpretation through explainability.</li><li>Provide a mobile interface for screening functionality.</li></ul><p style="margin-top:0.7rem">This is a screening-support project, not a replacement for professional medical diagnosis.</p>' },
+        { icon: 'checklist', title: 'Main Features & Functionality', html: '<p><strong style="color:#fff">Retinal Image Analysis</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Retinal fundus image processing.</li><li>Deep learning-based image analysis.</li></ul><p><strong style="color:#fff">AI-Based Screening</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Automated screening workflow.</li><li>Prediction generation from retinal images.</li></ul><p><strong style="color:#fff">Explainable AI</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Explainability support for predictions.</li><li>Visual interpretation of model outputs, where implemented.</li></ul><p><strong style="color:#fff">Mobile Application – DRISHTI-AI</strong></p><ul style="margin-top:0.4rem"><li>Flutter-based mobile interface.</li><li>Access to screening functionality.</li></ul>' },
+        { icon: 'code', title: 'Technology Stack', type: 'tech' },
+        { icon: 'account_tree', title: 'Application Architecture', type: 'architecture' },
+        { icon: 'palette', title: 'Design & User Experience', text: 'Mobile-focused screening interface with an organized image input and prediction workflow, clear presentation of screening information, and explainability-oriented result presentation.' },
+        { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
+        { icon: 'build', title: 'Development Details', text: 'Developed using MATLAB deep learning capabilities, Python-based orchestration and Flutter mobile development. TensorFlow Lite is used for mobile model integration.' },
+        { icon: 'emoji_events', title: 'Project Deliverables', items: [
+          'AI-based diabetic retinopathy screening workflow',
+          'Retinal image analysis pipeline',
+          'Deep learning model integration',
+          'Explainability support',
+          'DRISHTI-AI mobile application'
+        ] },
+        { icon: 'source', title: 'GitHub Repository', type: 'repo' }
       ]
     },
     'minerva-website': {
@@ -87,22 +102,21 @@
         { src: 'images/Screenshot 2026-12-17 062238.png', alt: 'Minerva Website Contact Us page with location, map, phone, email and dining hours', caption: 'Contact Us page — location, map, phone, email and dining hours.' }
       ],
       customSections: [
-        { icon: 'description', title: 'Project Overview', html: '<p>Minerva Website is a restaurant website developed for Minerva Chettinadu Mess. It serves as the restaurant’s online presence, allowing visitors to explore its food menu, discover its Chettinad culinary heritage and access important restaurant information.</p><p style="margin-top:0.7rem">The website is organized into four main pages: Home, Menu, Heritage and Contact Us, providing visitors with a convenient way to learn about the restaurant and its offerings.</p>' },
-        { icon: 'flag', title: 'Website Purpose', html: '<p>The primary purpose of this website is to present Minerva Chettinadu Mess online and help customers:</p><ul style="margin-top:0.6rem"><li>Discover the restaurant and its authentic Chettinad cuisine.</li><li>Explore available lunch and dinner dishes with prices.</li><li>Learn about the restaurant’s culinary heritage.</li><li>Find the restaurant’s location and directions.</li><li>Access phone, email and dining-hour information.</li><li>Navigate to the online ordering option.</li></ul>' },
-        { icon: 'restaurant_menu', title: 'Website Pages & Functionality', html: '<p><strong style="color:#fff">Home Page</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Restaurant introduction and branding.</li><li>Hero section highlighting authentic Chettinad flavours.</li><li>Navigation to the main website sections.</li><li>Order Online entry point.</li></ul><p><strong style="color:#fff">Menu Page</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Dedicated lunch and dinner menus.</li><li>Food items with descriptions and prices.</li><li>Visual presentation of signature dishes.</li></ul><p><strong style="color:#fff">Heritage Page</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Story of Chettinad cuisine.</li><li>Restaurant heritage and culinary traditions.</li><li>Supporting food and heritage imagery.</li></ul><p><strong style="color:#fff">Contact Us Page</strong></p><ul style="margin-top:0.4rem"><li>Restaurant address and location.</li><li>Map and directions.</li><li>Phone number and email.</li><li>Dining hours and visitor information.</li></ul>' },
+        { icon: 'description', title: 'Project Overview', text: 'A multi-page restaurant website developed for Minerva Chettinadu Mess, showcasing authentic Chettinad cuisine, signature dishes, culinary heritage and restaurant information.' },
+        { icon: 'flag', title: 'Website Purpose', text: 'Help customers discover the restaurant, explore its menu, learn about its heritage and access contact information.' },
+        { icon: 'restaurant_menu', title: 'Website Pages & Functionality', html: '<p><strong style="color:#fff">Home Page</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Restaurant introduction and branding.</li><li>Hero section highlighting authentic Chettinad flavours.</li><li>Navigation to the main website sections.</li><li>Order Online entry point.</li></ul><p><strong style="color:#fff">Menu Page</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Lunch and dinner menus.</li><li>Food items with descriptions and prices.</li><li>Signature dishes.</li></ul><p><strong style="color:#fff">Heritage Page</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Story of Chettinad cuisine.</li><li>Restaurant heritage and culinary traditions.</li></ul><p><strong style="color:#fff">Contact Us Page</strong></p><ul style="margin-top:0.4rem"><li>Restaurant address and location.</li><li>Map and directions.</li><li>Phone number and email.</li><li>Dining hours.</li></ul>' },
         { icon: 'code', title: 'Technology Stack', type: 'tech' },
         { icon: 'account_tree', title: 'Website Architecture', type: 'architecture' },
-        { icon: 'palette', title: 'Design & User Experience', text: 'Restaurant-focused visual identity with food and heritage photography, consistent navigation across pages, clear presentation of menu items and restaurant details, responsive layouts for supported screen sizes, and easy access to restaurant contact and ordering information.' },
+        { icon: 'palette', title: 'Design & User Experience', html: '<ul><li>Restaurant-focused visual identity.</li><li>Food and heritage photography.</li><li>Consistent navigation.</li><li>Clear presentation of menu items and restaurant details.</li><li>Easy access to restaurant contact and ordering information.</li></ul>' },
         { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
-        { icon: 'build', title: 'Development Details', text: 'Developed as a static multi-page website using HTML5 and CSS3. Each page has a dedicated purpose while maintaining consistent branding, navigation and visual presentation.' },
+        { icon: 'build', title: 'Development Details', text: 'A static multi-page website using HTML5 and CSS3, with consistent branding and navigation.' },
         { icon: 'emoji_events', title: 'Project Deliverables', items: [
-          'Complete four-page restaurant website',
-          'Homepage with restaurant introduction',
-          'Dedicated digital menu',
-          'Heritage and restaurant information page',
-          'Contact page with location and dining details',
-          'Online ordering entry point',
-          'Responsive website presentation'
+          'Four-page restaurant website',
+          'Homepage',
+          'Digital menu',
+          'Heritage page',
+          'Contact page',
+          'Online ordering entry point'
         ] },
         { icon: 'source', title: 'GitHub Repository', type: 'repo' }
       ]
@@ -115,6 +129,7 @@
       categoryLabel: 'Web Application',
       description: 'A mobile-first workforce management platform designed to simplify employee scheduling, availability management, shift coordination and workforce operations.',
       tech: ['JavaScript', 'HTML5', 'CSS3'],
+      architecture: ['Employee information', 'Weekly scheduling interface', 'Shift assignment', 'Availability indicators', 'Working-hour calculation and display'],
       private: true,
       github: null,
       shotsNote: 'Screenshots from the live Staff Scheduling application.',
@@ -126,27 +141,21 @@
         { src: 'assets/projects/staff-scheduling-app/shift-management.png', alt: 'Staff Scheduling — cover and trade request queue', caption: 'Shift cover and trade request queue.' }
       ],
       customSections: [
-        { icon: 'description', title: 'Project Overview', text: 'Staff Scheduling & Workforce Management is a workforce management platform developed and hosted by Effelix AI Innovations for shift-based teams. Managers build and publish the weekly roster, employees manage availability and coordinate cover or trades from a mobile-first view, and working hours are calculated automatically.' },
-        { icon: 'problem', title: 'Problem Statement', text: 'Teams that roster staff by spreadsheet, paper or chat threads lose time reconciling availability, late changes and cover requests. Without a single shared view, clashes with employee availability are easy to miss, and working-hours totals have to be tallied and checked by hand.' },
-        { icon: 'lightbulb', title: 'Solution', text: 'A hosted web application with two linked views: a manager dashboard for building and publishing the weekly schedule, and an employee dashboard (mobile-first) for availability, cover requests and shift trades. Requests flow into a manager queue, decisions update the roster immediately, and working hours are calculated automatically from shift definitions.' },
-        { icon: 'checklist', title: 'System Features', items: [
-          'Weekly staff scheduling dashboard (manager grid: employees × Monday–Sunday)',
-          'Shift assignment with conflict flagging when an employee is marked unavailable that day',
-          'Employee availability management (manager view and employee self-view)',
-          'Shift cover requests routed to a manager approval queue',
-          'Employee shift trading proposals with manager approval and automatic swap',
-          'Employee mobile dashboard (phone-width view of shifts, hours and availability)',
-          'Automatic working-hours calculation from shift definitions',
-          'Manager and employee role views with separate dashboards',
-          'Schedule publishing with Draft/Published status and an in-app notification log'
-        ] },
-        { icon: 'dashboard', title: 'Manager Dashboard', text: 'The manager view presents the week as an employee-by-day grid where each cell is a shift selector (Off, Morning, Short, Afternoon, Night). Shift definitions and hours appear in a legend below the grid, assignments that clash with marked unavailability are outlined in red, and a working-hours table summarises shifts and total hours per employee. Pending cover and trade requests appear in a queue with approve/decline actions, and the Publish button moves the schedule from Draft to Published and records a notification.' },
-        { icon: 'group', title: 'Employee Dashboard', text: 'The employee view is built around a single employee at a time: a shift list for the week with times and hours, a weekly hours total, personal availability toggles, a “Request cover” action on each scheduled shift, and a trade proposal form (choose a colleague and a day). Requests created here appear immediately in the manager queue, keeping employee and manager views in sync.' },
-        { icon: 'smartphone', title: 'Mobile Experience', text: 'The employee dashboard is presented in a phone-width frame and stacks into a single column on small screens, with large tap targets for shifts, availability and requests. The manager grid scrolls horizontally on narrow viewports so every day of the week remains reachable. The employee experience is designed mobile-first for on-the-go shift management.' },
-        { icon: 'storage', title: 'Database Architecture', html: '<p><strong style="color:#fff">Data model:</strong> employees with manager/staff roles, shift definitions, weekly shift assignments, availability records, cover/trade requests, schedule publish status and notifications. Assignments link an employee to a shift definition for a specific day, availability is stored per employee per day, and requests reference the shifts and employees they affect.</p><p style="margin-top:0.7rem"><strong style="color:#fff">Request workflow:</strong> cover and trade requests move through pending, approved and declined states; approving a cover reassigns the shift to the chosen colleague, approving a trade swaps both employees’ shifts, and publishing a schedule records a notification for the team.</p>' },
+        { icon: 'description', title: 'Project Overview', text: 'An application focused on simplifying employee shift scheduling and workforce organization through a weekly scheduling interface. Managers organize weekly employee schedules, assign shifts and review availability, while employees view their shifts and hours from a mobile-first dashboard.' },
+        { icon: 'flag', title: 'Application Purpose', html: '<p>Help managers:</p><ul style="margin-top:0.6rem"><li>Organize weekly employee schedules.</li><li>Assign shifts.</li><li>Review employee availability.</li><li>Identify unavailable employees.</li><li>Monitor working hours.</li><li>View different shift types.</li></ul>' },
+        { icon: 'checklist', title: 'Main Features & Functionality', html: '<p><strong style="color:#fff">Weekly Scheduling</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Seven-day employee scheduling view.</li><li>Assign shifts for individual employees.</li><li>View the complete weekly schedule.</li></ul><p><strong style="color:#fff">Shift Management</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Morning shifts.</li><li>Afternoon shifts.</li><li>Short shifts.</li><li>Night shifts.</li><li>Off-day assignments.</li></ul><p><strong style="color:#fff">Employee Availability</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Availability indicators.</li><li>Visual identification of unavailable employees.</li></ul><p><strong style="color:#fff">Working Hours</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Display shift durations.</li><li>Automatic working-hour updates.</li></ul><p><strong style="color:#fff">Requests & Publishing</strong></p><ul style="margin-top:0.4rem"><li>Shift cover requests routed to a manager approval queue.</li><li>Employee shift trading proposals with manager approval.</li><li>Schedule publishing with Draft/Published status and notifications.</li></ul>' },
         { icon: 'code', title: 'Technology Stack', type: 'tech', extraHtml: '<p style="margin-top:0.8rem">Delivered as a hosted web application, accessible to managers and employees from desktop and mobile browsers.</p>' },
-        { icon: 'build', title: 'Development Challenges', text: 'Keeping one shared state consistent across the manager grid, hours totals, request queue and employee view meant every mutation (assign, publish, approve, decline) had to update all dependent panels together. Availability conflict detection, correct cover semantics (reassign) versus trade semantics (swap), and a week grid that stays usable on phone widths without hiding days were the main design problems solved during development.' },
-        { icon: 'emoji_events', title: 'Results and Outcomes', text: 'Managers can build and publish the weekly roster from one board while employees manage availability and coordinate cover and trades from mobile. Approving a cover request reassigns the shift to the chosen colleague, approving a trade swaps both schedules, publishing updates the roster status and notifies through the in-app log, and working hours stay calculated automatically from shift definitions.' },
+        { icon: 'account_tree', title: 'Application Architecture', type: 'architecture' },
+        { icon: 'palette', title: 'Design & User Experience', text: 'Dashboard-style interface with a weekly scheduling table, clear shift labels and visual indicators, organized employee rows and weekday columns, and a manager-friendly scheduling layout — plus a mobile-first employee view for shifts, availability and requests.' },
+        { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
+        { icon: 'build', title: 'Development Details', text: 'Managers assign shifts per employee per day in the weekly grid; availability is maintained per employee and day, with clashes flagged directly in the grid; cover and trade requests flow through a manager approval queue (cover reassigns the shift, trade swaps both schedules); publishing the roster updates its status and records a notification; and working hours are calculated automatically from shift definitions.' },
+        { icon: 'emoji_events', title: 'Project Deliverables', items: [
+          'Weekly employee scheduling interface',
+          'Shift assignment interface',
+          'Employee availability indicators',
+          'Working-hour display',
+          'Workforce scheduling application'
+        ] },
         { icon: 'source', title: 'GitHub Repository', type: 'repo' }
       ]
     },
@@ -158,6 +167,7 @@
       categoryLabel: 'Web Development',
       description: 'A digital invitation maker for creating invitation cards, videos and websites in Tamil, English and bilingual designs — personalize free templates and share instantly on WhatsApp.',
       tech: ['React', 'Supabase', 'TypeScript'],
+      architecture: ['Home', 'Invitation Card Templates', 'Tamil Invitations', 'Video Invitations', 'Web Invitations', 'Contact'],
       private: true,
       github: null,
       website: 'https://wishmeinvites.com',
@@ -169,21 +179,21 @@
       ],
       customSections: [
         { icon: 'description', title: 'Project Overview', text: 'WishMeInvites (wishmeinvites.com) is a digital invitation maker website. Its homepage presents invitation cards, video invitations and invitation websites that users can personalize with their own details and share instantly on WhatsApp, in Tamil, English and bilingual designs.' },
-        { icon: 'flag', title: 'Objective', text: 'The objective is to let anyone create a polished event invitation in minutes without design tools or printing delays: choose a template, personalize the details, and share it digitally with guests.' },
-        { icon: 'checklist', title: 'Key Features', items: [
-          'Invitation cards, video invitations and invitation websites from one platform',
-          'Tamil, English and bilingual invitation designs',
-          'Template categories including a Wedding Invitation Card Maker with 40 wedding templates',
-          'Personalization with event details, then instant sharing on WhatsApp or by link',
-          'Downloads in JPG / PDF (HD), as highlighted on the homepage',
-          'Free templates with premium designs available — pay only for premium',
-          'No login required to start creating, as highlighted on the homepage',
-          'Contact page with a support email and an enquiry form routed by topic'
-        ] },
-        { icon: 'palette', title: 'Design', text: 'The interface uses a festive pink-to-orange gradient identity with temple-inspired motifs, bilingual (Tamil + English) typography, large template-card grids, and a mobile share preview showing WhatsApp, download and copy-link actions.' },
-        { icon: 'layers', title: 'Development Approach', text: 'The site is organized around a template-first flow: category pages (such as the Wedding Invitation Card Maker) present filterable template galleries, the creation flow personalizes a chosen design with the user’s event details, and finished invitations are shared via WhatsApp or link, or downloaded as JPG/PDF. Navigation separates Home, Invitation Card Templates, Tamil Invitations, Video Invitations, Web Invitations and Contact.' },
+        { icon: 'flag', title: 'Website Purpose', html: '<p>Provide visitors with a digital invitation experience and make invitation information accessible online.</p><p style="margin-top:0.7rem">Visitors can explore invitation categories, preview designs, create personalized invitations, and share them instantly on WhatsApp.</p>' },
+        { icon: 'web_asset', title: 'Website Pages & Functionality', html: '<p><strong style="color:#fff">Home Page</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Digital invitation maker introduction and branding.</li><li>Invitation Cards, Video Invitations and Web Invitations presented from the hero.</li><li>Create Free Invitation entry point.</li></ul><p><strong style="color:#fff">Invitation Card Templates</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Template category pages such as the Wedding Invitation Card Maker, with template filters.</li><li>Template previews with personalized event details.</li></ul><p><strong style="color:#fff">Tamil Invitations</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Tamil-language invitation designs.</li></ul><p><strong style="color:#fff">Video & Web Invitations</strong></p><ul style="margin:0.4rem 0 0.9rem"><li>Video invitation category presented in navigation.</li><li>Invitation website category presented in navigation.</li></ul><p><strong style="color:#fff">Contact</strong></p><ul style="margin-top:0.4rem"><li>Support email address and an enquiry form routed by topic.</li></ul>' },
         { icon: 'code', title: 'Technology Stack', type: 'tech' },
+        { icon: 'account_tree', title: 'Website Architecture', type: 'architecture' },
+        { icon: 'palette', title: 'Design & User Experience', text: 'The interface uses a festive pink-to-orange gradient identity with temple-inspired motifs, bilingual (Tamil + English) typography, large template-card grids, and a mobile share preview showing WhatsApp, download and copy-link actions.' },
         { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
+        { icon: 'build', title: 'Development Details', text: 'The site is organized around a template-first flow: category pages (such as the Wedding Invitation Card Maker) present filterable template galleries, the creation flow personalizes a chosen design with the user’s event details, and finished invitations are shared via WhatsApp or link, or downloaded as JPG/PDF.' },
+        { icon: 'emoji_events', title: 'Project Deliverables', items: [
+          'Digital invitation maker website',
+          'Invitation card templates, including the Wedding Invitation Card Maker category',
+          'Video invitation and web invitation categories',
+          'Tamil, English and bilingual invitation designs',
+          'Personalization with WhatsApp/link sharing and JPG/PDF downloads',
+          'Contact and enquiry functionality'
+        ] },
         { icon: 'source', title: 'GitHub Repository', type: 'repo', extraHtml: '<p style="margin-top:0.8rem">Live website: <a href="https://wishmeinvites.com" target="_blank" rel="noopener noreferrer" style="color:#e8c39a">wishmeinvites.com</a></p>' }
       ]
     }
