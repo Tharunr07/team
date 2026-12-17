@@ -37,7 +37,6 @@
         { icon: 'code', title: 'Technology Stack', type: 'tech' },
         { icon: 'account_tree', title: 'Application Architecture', type: 'architecture' },
         { icon: 'palette', title: 'Design & User Experience', html: '<ul><li>Travel-focused visual presentation.</li><li>Destination and package imagery.</li><li>Structured package information.</li><li>Responsive layouts.</li><li>Clear enquiry and contact navigation.</li><li>Organized administrative dashboard.</li></ul>' },
-        { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
         { icon: 'build', title: 'Development Details', text: 'A travel agency platform with a customer-facing website and an administrative management system. React is used for frontend development, while Firebase services support application data and file management.' },
         { icon: 'emoji_events', title: 'Project Deliverables', items: [
           'Travel agency website',
@@ -71,7 +70,6 @@
         { icon: 'code', title: 'Technology Stack', type: 'tech' },
         { icon: 'account_tree', title: 'Application Architecture', type: 'architecture' },
         { icon: 'palette', title: 'Design & User Experience', text: 'Mobile-focused screening interface with an organized image input and prediction workflow, clear presentation of screening information, and explainability-oriented result presentation.' },
-        { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
         { icon: 'build', title: 'Development Details', text: 'Developed using MATLAB deep learning capabilities, Python-based orchestration and Flutter mobile development. TensorFlow Lite is used for mobile model integration.' },
         { icon: 'emoji_events', title: 'Project Deliverables', items: [
           'AI-based diabetic retinopathy screening workflow',
@@ -108,7 +106,6 @@
         { icon: 'code', title: 'Technology Stack', type: 'tech' },
         { icon: 'account_tree', title: 'Website Architecture', type: 'architecture' },
         { icon: 'palette', title: 'Design & User Experience', html: '<ul><li>Restaurant-focused visual identity.</li><li>Food and heritage photography.</li><li>Consistent navigation.</li><li>Clear presentation of menu items and restaurant details.</li><li>Easy access to restaurant contact and ordering information.</li></ul>' },
-        { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
         { icon: 'build', title: 'Development Details', text: 'A static multi-page website using HTML5 and CSS3, with consistent branding and navigation.' },
         { icon: 'emoji_events', title: 'Project Deliverables', items: [
           'Four-page restaurant website',
@@ -147,7 +144,6 @@
         { icon: 'code', title: 'Technology Stack', type: 'tech', extraHtml: '<p style="margin-top:0.8rem">Delivered as a hosted web application, accessible to managers and employees from desktop and mobile browsers.</p>' },
         { icon: 'account_tree', title: 'Application Architecture', type: 'architecture' },
         { icon: 'palette', title: 'Design & User Experience', text: 'Dashboard-style interface with a weekly scheduling table, clear shift labels and visual indicators, organized employee rows and weekday columns, and a manager-friendly scheduling layout — plus a mobile-first employee view for shifts, availability and requests.' },
-        { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
         { icon: 'build', title: 'Development Details', text: 'Managers assign shifts per employee per day in the weekly grid; availability is maintained per employee and day, with clashes flagged directly in the grid; cover and trade requests flow through a manager approval queue (cover reassigns the shift, trade swaps both schedules); publishing the roster updates its status and records a notification; and working hours are calculated automatically from shift definitions.' },
         { icon: 'emoji_events', title: 'Project Deliverables', items: [
           'Weekly employee scheduling interface',
@@ -184,7 +180,6 @@
         { icon: 'code', title: 'Technology Stack', type: 'tech' },
         { icon: 'account_tree', title: 'Website Architecture', type: 'architecture' },
         { icon: 'palette', title: 'Design & User Experience', text: 'The interface uses a festive pink-to-orange gradient identity with temple-inspired motifs, bilingual (Tamil + English) typography, large template-card grids, and a mobile share preview showing WhatsApp, download and copy-link actions.' },
-        { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
         { icon: 'build', title: 'Development Details', text: 'The site is organized around a template-first flow: category pages (such as the Wedding Invitation Card Maker) present filterable template galleries, the creation flow personalizes a chosen design with the user’s event details, and finished invitations are shared via WhatsApp or link, or downloaded as JPG/PDF.' },
         { icon: 'emoji_events', title: 'Project Deliverables', items: [
           'Digital invitation maker website',
@@ -503,7 +498,6 @@
         { icon: 'account_tree', title: 'Project Architecture', inner: architecture },
         { icon: 'build', title: 'Development Challenges', inner: '<p>' + p.challenges + '</p>' },
         { icon: 'emoji_events', title: 'Results and Outcomes', inner: '<p>' + p.results + '</p>' },
-        { icon: 'photo_library', title: 'Project Screenshots', inner: shots },
         { icon: 'source', title: 'GitHub Repository', inner: repo }
       ];
     }
