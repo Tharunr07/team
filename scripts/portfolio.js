@@ -75,7 +75,8 @@
       title: 'Minerva Website',
       categoryLabel: 'Web Development',
       description: 'A restaurant website for Minerva Chettinadu Mess featuring its signature Chettinad menu, heritage story, and contact details with location, map and dining hours.',
-      tech: [],
+      tech: ['HTML5', 'CSS3'],
+      architecture: ['Homepage', 'Menu page', 'Heritage page', 'Contact Us page'],
       private: true,
       github: null,
       shotsNote: 'Screenshots captured from the live Minerva website.',
@@ -154,7 +155,7 @@
       title: 'WishMeInvites',
       categoryLabel: 'Web Development',
       description: 'A digital invitation maker for creating invitation cards, videos and websites in Tamil, English and bilingual designs — personalize free templates and share instantly on WhatsApp.',
-      tech: [],
+      tech: ['React', 'Supabase', 'TypeScript'],
       private: false,
       github: null,
       website: 'https://wishmeinvites.com',
@@ -179,7 +180,7 @@
         ] },
         { icon: 'palette', title: 'Design', text: 'The interface uses a festive pink-to-orange gradient identity with temple-inspired motifs, bilingual (Tamil + English) typography, large template-card grids, and a mobile share preview showing WhatsApp, download and copy-link actions.' },
         { icon: 'layers', title: 'Development Approach', text: 'The site is organized around a template-first flow: category pages (such as the Wedding Invitation Card Maker) present filterable template galleries, the creation flow personalizes a chosen design with the user’s event details, and finished invitations are shared via WhatsApp or link, or downloaded as JPG/PDF. Navigation separates Home, Invitation Card Templates, Tamil Invitations, Video Invitations, Web Invitations and Contact.' },
-        { icon: 'code', title: 'Technology Stack', type: 'tech', extraHtml: '<p style="margin-top:0.8rem">A public live deployment is available at wishmeinvites.com. Framework details will be added here once verified from the project source.</p>' },
+        { icon: 'code', title: 'Technology Stack', type: 'tech' },
         { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
         { icon: 'source', title: 'GitHub Repository', type: 'repo', extraHtml: '<p style="margin-top:0.8rem">Live website: <a href="https://wishmeinvites.com" target="_blank" rel="noopener noreferrer" style="color:#e8c39a">wishmeinvites.com</a></p>' }
       ]
