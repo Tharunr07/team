@@ -110,11 +110,6 @@ PROJECTS = [
         ("mobile-home.png", "Mobile Application", "Screening home screen (Flutter)"),
         ("screening-result.png", "Screening Result", "Explainable prediction view"),
     ]),
-    ("ecommerce-recommendation", (139, 92, 246), [
-        ("cover.png", "E-commerce Recommendations", "Product recommendation overview"),
-        ("recommendations.png", "Recommendations", "Image-similarity product matches"),
-        ("product-details.png", "Product Details", "Recommended product detail view"),
-    ]),
     # Minerva: real screenshots captured from the live site now live in
     # images/minerva-*.png (exactly 4) — intentionally NOT generated here.
     # ABC App: no source material in this repo yet — placeholders only.

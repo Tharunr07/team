@@ -68,32 +68,6 @@
         { src: 'assets/projects/dr-screening-ai/screening-result.png', alt: 'Placeholder for a DR-Screening-AI screening result with explainable prediction', caption: 'Screening result with explainable prediction (temporary placeholder, replace with the actual screenshot).' }
       ]
     },
-    'ecommerce-recommendation': {
-      title: 'E-commerce Recommendation System',
-      categoryLabel: 'AI / E-commerce',
-      description: 'An intelligent product recommendation system using image features and similarity search.',
-      tech: ['FastAPI', 'React', 'MongoDB', 'PyTorch'],
-      private: false,
-      github: null,
-      overview: 'This project is an intelligent product recommendation system for e-commerce. It uses image features and similarity search (PyTorch) to find visually similar products, served through a FastAPI backend with a React front end and MongoDB product storage.',
-      problem: 'Online shoppers often browse visually, and text-only catalogues make it hard to discover products that look or feel similar to one another. Recommendations based purely on metadata miss the visual relationships customers actually respond to.',
-      solution: 'Products are represented by image features extracted with PyTorch. When a shopper views a product, a similarity search over those features returns the most similar items, delivered by a FastAPI service to a React storefront backed by MongoDB.',
-      features: [
-        'Image-feature extraction with PyTorch',
-        'Similarity search for product recommendations',
-        'FastAPI service layer for recommendation requests',
-        'React storefront views for recommended products',
-        'Product catalogue stored in MongoDB'
-      ],
-      architecture: ['Product catalogue (MongoDB)', 'PyTorch image features', 'Similarity search (FastAPI)', 'React recommendation views'],
-      challenges: 'Turning raw product images into useful recommendations required a clean feature pipeline: images had to be encoded consistently so that similarity reflected visual relevance. The API contract also had to stay fast and simple enough for the storefront to consume inline with product browsing.',
-      results: 'Delivered a recommendation system that surfaces visually similar products from image features, integrated end-to-end across PyTorch, FastAPI, MongoDB and a React interface.',
-      images: [
-        { src: 'assets/projects/ecommerce-recommendation/cover.png', alt: 'Placeholder for the e-commerce recommendation dashboard', caption: 'E-commerce Recommendation System — overview (temporary placeholder, replace with the actual screenshot).' },
-        { src: 'assets/projects/ecommerce-recommendation/recommendations.png', alt: 'Placeholder for recommended products found by image similarity', caption: 'Recommended products from image similarity (temporary placeholder, replace with the actual screenshot).' },
-        { src: 'assets/projects/ecommerce-recommendation/product-details.png', alt: 'Placeholder for a recommended product detail view', caption: 'Product detail view (temporary placeholder, replace with the actual screenshot).' }
-      ]
-    },
     'minerva-website': {
       /* No Minerva source code, screenshots or documentation exist in this
          repository yet, so nothing about Minerva is claimed here. Every
@@ -197,6 +171,43 @@
         { icon: 'emoji_events', title: 'Results', text: 'No results are claimed for ABC App yet. Outcomes will be documented only once the project can be verified against its actual implementation.' },
         { icon: 'source', title: 'GitHub Repository', type: 'repo' }
       ]
+    },
+    'wishmeinvites': {
+      /* Real screenshots supplied by the project owner live in images/
+         (wishme1-3.png). Content below is based only on what those
+         screenshots show; no unverified technologies are claimed. */
+      title: 'WishMeInvites',
+      categoryLabel: 'Web Development',
+      description: 'A digital invitation maker for creating invitation cards, videos and websites in Tamil, English and bilingual designs — personalize free templates and share instantly on WhatsApp.',
+      tech: [],
+      private: false,
+      github: null,
+      website: 'https://wishmeinvites.com',
+      shotsNote: 'Screenshots captured from the live WishMeInvites website.',
+      images: [
+        { src: 'images/wishme1.png', alt: 'WishMeInvites homepage hero — Beautiful invitations in minutes', caption: 'Homepage hero — beautiful invitations in minutes (digital invitation maker).' },
+        { src: 'images/wishme3.png', alt: 'WishMeInvites Wedding Invitation Card Maker templates page', caption: 'Wedding Invitation Card Maker — template category page (40 templates).' },
+        { src: 'images/wishme2.png', alt: 'WishMeInvites Contact page with support email and enquiry form', caption: 'Contact page — support email and enquiry form.' }
+      ],
+      customSections: [
+        { icon: 'description', title: 'Project Overview', text: 'WishMeInvites (wishmeinvites.com) is a digital invitation maker website. Its homepage presents invitation cards, video invitations and invitation websites that users can personalize with their own details and share instantly on WhatsApp, in Tamil, English and bilingual designs.' },
+        { icon: 'flag', title: 'Objective', text: 'The objective is to let anyone create a polished event invitation in minutes without design tools or printing delays: choose a template, personalize the details, and share it digitally with guests.' },
+        { icon: 'checklist', title: 'Key Features', items: [
+          'Invitation cards, video invitations and invitation websites from one platform',
+          'Tamil, English and bilingual invitation designs',
+          'Template categories including a Wedding Invitation Card Maker with 40 wedding templates',
+          'Personalization with event details, then instant sharing on WhatsApp or by link',
+          'Downloads in JPG / PDF (HD), as highlighted on the homepage',
+          'Free templates with premium designs available — pay only for premium',
+          'No login required to start creating, as highlighted on the homepage',
+          'Contact page with a support email and an enquiry form routed by topic'
+        ] },
+        { icon: 'palette', title: 'Design', text: 'The interface uses a festive pink-to-orange gradient identity with temple-inspired motifs, bilingual (Tamil + English) typography, large template-card grids, and a mobile share preview showing WhatsApp, download and copy-link actions.' },
+        { icon: 'layers', title: 'Development Approach', text: 'The site is organized around a template-first flow: category pages (such as the Wedding Invitation Card Maker) present filterable template galleries, the creation flow personalizes a chosen design with the user’s event details, and finished invitations are shared via WhatsApp or link, or downloaded as JPG/PDF. Navigation separates Home, Invitation Card Templates, Tamil Invitations, Video Invitations, Web Invitations and Contact.' },
+        { icon: 'code', title: 'Technology Stack', type: 'tech', extraHtml: '<p style="margin-top:0.8rem">A public live deployment is available at wishmeinvites.com. Framework details will be added here once verified from the project source.</p>' },
+        { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
+        { icon: 'source', title: 'GitHub Repository', type: 'repo', extraHtml: '<p style="margin-top:0.8rem">Live website: <a href="https://wishmeinvites.com" target="_blank" rel="noopener noreferrer" style="color:#e8c39a">wishmeinvites.com</a></p>' }
+      ]
     }
   };
 
@@ -280,6 +291,11 @@
     'images/avengers3.png',
     'images/avengers4.png'
   ];
+  var wishmeImages = [
+    'images/wishme1.png',
+    'images/wishme2.png',
+    'images/wishme3.png'
+  ];
   function preloadImages(list) {
     list.forEach(function (src) {
       var preloaded = new Image();
@@ -294,6 +310,7 @@
   }
   preloadImages(minervaImages);
   preloadImages(avengersImages);
+  preloadImages(wishmeImages);
 
   /* ================= Gallery modal ================= */
   var galleryBackdrop = document.getElementById('gallery-modal');
