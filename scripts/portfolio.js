@@ -143,41 +143,6 @@
         { icon: 'source', title: 'GitHub Repository', type: 'repo', extraHtml: '<p style="margin-top:0.8rem">The prototype source is included in this repository at <code>apps/staff-scheduling/</code> (<code>index.html</code> plus a README). No public remote repository is linked at this time.</p>' }
       ]
     },
-    'abc-app': {
-      /* One real ABC App screenshot (images/abc1.png) is available.
-         Sections describe only what that screenshot shows; technology,
-         architecture, challenges and results remain clearly marked
-         pending until the project source material is provided. */
-      title: 'ABC App',
-      categoryLabel: 'App Development',
-      description: 'A farmer-focused livestock care app to track animal health records, prescriptions and guides for cows and buffalo, with quick MRL risk checks.',
-      tech: [],
-      private: false,
-      github: null,
-      shotsNote: 'Screenshot from the live ABC App (farmer home screen).',
-      images: [
-        { src: 'images/abc1.png', alt: 'ABC App farmer home screen showing healthy and attention animal counts, quick actions and cow and buffalo cards', caption: 'ABC App home screen — herd health summary, quick actions and animal cards.' }
-      ],
-      customSections: [
-        { icon: 'description', title: 'Project Overview', text: 'ABC App is a farmer-focused mobile application for livestock care. Its home screen welcomes the farmer, shows online status and notifications, and summarizes the herd at a glance with Healthy and Attention counts before listing animals and recent records.' },
-        { icon: 'problem', title: 'Problem Statement', text: 'Farmers managing cattle and buffalo need a simple way to keep track of animal health, prescriptions and past records, and to spot animals that need attention. Scattering this information across paper notes and memory makes follow-up care and medicine use hard to manage.' },
-        { icon: 'lightbulb', title: 'Solution', text: 'The app puts the herd on one home screen: healthy/attention summary counts, quick actions for new records, prescriptions, guides and MRL risk checks, animal cards for cows and buffalo, and a recent-records feed — with QR code, analysis and profile sections in the bottom navigation.' },
-        { icon: 'checklist', title: 'Key Features', items: [
-          'Herd health summary with Healthy and Attention counts',
-          'Quick actions: New record, Prescription, Guides and MRL Risk',
-          'Animal cards grouped by type (Cow and Buffalo) with per-type counts',
-          'Recent records feed on the home screen',
-          'Bottom navigation for Home, QR code access, Analysis and Profile',
-          'Online status indicator and notification bell'
-        ] },
-        { icon: 'code', title: 'Technology Stack', type: 'tech' },
-        { icon: 'account_tree', title: 'Architecture', type: 'architecture' },
-        { icon: 'photo_library', title: 'Project Screenshots', type: 'shots' },
-        { icon: 'build', title: 'Development Challenges', text: 'To be documented from the real ABC App implementation once its source material is available.' },
-        { icon: 'emoji_events', title: 'Results', text: 'No results are claimed for ABC App yet. Outcomes will be documented only once the project can be verified against its actual implementation.' },
-        { icon: 'source', title: 'GitHub Repository', type: 'repo' }
-      ]
-    },
     'wishmeinvites': {
       /* Real screenshots supplied by the project owner live in images/
          (wishme1-3.png). Content below is based only on what those
@@ -302,8 +267,7 @@
     'images/wishme2.png',
     'images/wishme3.png'
   ];
-  var abcDrImages = [
-    'images/abc1.png',
+  var drImages = [
     'images/drai1.png'
   ];
   function preloadImages(list) {
@@ -321,7 +285,7 @@
   preloadImages(minervaImages);
   preloadImages(avengersImages);
   preloadImages(wishmeImages);
-  preloadImages(abcDrImages);
+  preloadImages(drImages);
 
   /* ================= Gallery modal ================= */
   var galleryBackdrop = document.getElementById('gallery-modal');

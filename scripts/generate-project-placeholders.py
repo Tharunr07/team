@@ -107,8 +107,8 @@ PROJECTS = [
     ]),
     # Minerva: real screenshots captured from the live site now live in
     # images/minerva-*.png (exactly 4) — intentionally NOT generated here.
-    # ABC App / DR-Screening-AI: real screenshots supplied by the owner
-    # live in images/abc1.png and images/drai1.png — not generated here.
+    # DR-Screening-AI: real screenshot supplied by the owner lives in
+    # images/drai1.png — not generated here.
     # NOTE: staff-scheduling-app is intentionally NOT generated here.
     # Its portfolio images are real screenshots of the working prototype
     # in apps/staff-scheduling/, captured from the running app.
