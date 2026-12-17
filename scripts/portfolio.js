@@ -106,9 +106,9 @@
       shotsNote: 'Screenshots captured from the live Minerva website.',
       images: [
         { src: 'images/minerva-thumbnail.png', alt: 'Minerva Website homepage hero section', caption: 'Homepage hero — Authentic Flavors from the Heart of Chettinadu.' },
-        { src: 'images/minerva-menu.png', alt: 'Minerva Website Menu page showing lunch and dinner menus', caption: 'Menu page — Our Authentic Menu with lunch and dinner items.' },
-        { src: 'images/minerva-heritage.png', alt: 'Minerva Website Heritage page hero — The Soul of Chettinadu Cooking', caption: 'Heritage page — The Soul of Chettinadu Cooking.' },
-        { src: 'images/minerva-contact.png', alt: 'Minerva Website Contact Us page with location, map, phone, email and dining hours', caption: 'Contact Us page — location, map, phone, email and dining hours.' }
+        { src: 'images/Screenshot 2026-12-17 062159.png', alt: 'Minerva Website Menu page showing lunch and dinner menus', caption: 'Menu page — Our Authentic Menu with lunch and dinner items.' },
+        { src: 'images/Screenshot 2026-12-17 062217.png', alt: 'Minerva Website Heritage page hero — The Soul of Chettinadu Cooking', caption: 'Heritage page — The Soul of Chettinadu Cooking.' },
+        { src: 'images/Screenshot 2026-12-17 062238.png', alt: 'Minerva Website Contact Us page with location, map, phone, email and dining hours', caption: 'Contact Us page — location, map, phone, email and dining hours.' }
       ],
       customSections: [
         { icon: 'description', title: 'Project Overview', text: 'Documentation pending. No Minerva source code, screenshots or project documentation were found in this repository when this portfolio entry was created, so this case study intentionally makes no claims about the project yet. Once the actual Minerva materials are provided, this section will describe its purpose and business domain from the implementation itself.' },
@@ -213,12 +213,6 @@
     if (!openBackdrop) return;
     if (e.key === 'Escape') {
       e.preventDefault();
-      /* In the Minerva enlarged preview, Escape returns to the 2x2 grid
-         instead of closing the whole gallery. */
-      if (openBackdrop === galleryBackdrop && galleryState.slug === 'minerva-website' && galleryState.mode === 'single') {
-        showGalleryGrid();
-        return;
-      }
       closeModal();
       return;
     }
@@ -274,9 +268,9 @@
      browser cache serves them with no duplicate downloads. */
   var minervaImages = [
     'images/minerva-thumbnail.png',
-    'images/minerva-menu.png',
-    'images/minerva-heritage.png',
-    'images/minerva-contact.png'
+    'images/Screenshot 2026-12-17 062159.png',
+    'images/Screenshot 2026-12-17 062217.png',
+    'images/Screenshot 2026-12-17 062238.png'
   ];
   minervaImages.forEach(function (src) {
     var preloaded = new Image();
@@ -297,9 +291,8 @@
   var galleryCounter = document.getElementById('gallery-counter');
   var galleryStage = document.getElementById('gallery-stage');
   var galleryThumbs = document.getElementById('gallery-thumbs');
-  var galleryGrid = document.getElementById('gallery-grid');
-  var galleryBack = document.getElementById('gallery-back');
-  var galleryState = { slug: null, index: 0, mode: 'single' };
+  var gallerySpinner = document.getElementById('gallery-spinner');
+  var galleryState = { slug: null, index: 0 };
 
   function renderGallery() {
     var project = PROJECTS[galleryState.slug];
@@ -319,6 +312,11 @@
     };
     galleryImg.src = current.src;
     galleryImg.alt = current.alt;
+    /* Spinner only while this image is genuinely still loading
+       (preloaded/cached images are complete immediately). */
+    if (gallerySpinner) {
+      gallerySpinner.classList.toggle('is-visible', !(galleryImg.complete && galleryImg.naturalWidth > 0));
+    }
     galleryStage.classList.remove('is-zoomed');
     galleryTitle.textContent = project.title;
     galleryCaption.textContent = current.caption;
@@ -332,56 +330,6 @@
       var j = ((i % images.length) + images.length) % images.length;
       var pre = new Image(); pre.src = images[j].src;
     });
-  }
-
-  /* Minerva opens in an all-images 2x2 grid; clicking a cell shows the
-     enlarged single-image preview (existing renderGallery behaviour). */
-  function renderGalleryGrid() {
-    var project = PROJECTS[galleryState.slug];
-    if (!project) return;
-    galleryGrid.innerHTML = '';
-    project.images.forEach(function (img, i) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'pf-gallery__grid-item';
-      btn.setAttribute('aria-label', 'Enlarge image ' + (i + 1) + ': ' + img.caption);
-      var cellImg = document.createElement('img');
-      cellImg.onerror = function () {
-        this.onerror = null;
-        if (img.src.indexOf('images/') === 0) this.src = '/' + img.src;
-      };
-      cellImg.src = img.src;
-      cellImg.alt = img.alt;
-      btn.appendChild(cellImg);
-      btn.addEventListener('click', function () {
-        galleryState.index = i;
-        showGalleryPreview();
-      });
-      galleryGrid.appendChild(btn);
-    });
-  }
-
-  function showGalleryGrid() {
-    var project = PROJECTS[galleryState.slug];
-    if (!project) return;
-    galleryState.mode = 'grid';
-    galleryStage.classList.add('is-grid');
-    galleryStage.classList.remove('is-zoomed');
-    galleryGrid.classList.add('is-open');
-    galleryBack.classList.remove('is-visible');
-    galleryThumbs.style.display = 'none';
-    galleryTitle.textContent = project.title;
-    galleryCaption.textContent = 'All ' + project.images.length + ' screenshots — select an image to enlarge.';
-    galleryCounter.textContent = project.images.length + ' screenshots';
-  }
-
-  function showGalleryPreview() {
-    galleryState.mode = 'single';
-    galleryStage.classList.remove('is-grid');
-    galleryGrid.classList.remove('is-open');
-    galleryThumbs.style.display = '';
-    if (galleryState.slug === 'minerva-website') galleryBack.classList.add('is-visible');
-    renderGallery();
   }
 
   function openGallery(slug, index) {
@@ -407,25 +355,21 @@
       btn.addEventListener('click', function () { galleryState.index = i; renderGallery(); });
       galleryThumbs.appendChild(btn);
     });
-    if (slug === 'minerva-website' && !index) {
-      renderGalleryGrid();
-      showGalleryGrid();
-    } else {
-      showGalleryPreview();
-    }
+    renderGallery();
     openModal(galleryBackdrop);
     setUrlParam('gallery', slug);
   }
 
   function stepGallery(dir) {
-    if (galleryState.mode === 'grid') return;
     galleryState.index += dir;
     renderGallery();
   }
 
   var prevBtn = document.getElementById('gallery-prev');
   var nextBtn = document.getElementById('gallery-next');
-  if (galleryBack) galleryBack.addEventListener('click', showGalleryGrid);
+  if (galleryImg && gallerySpinner) {
+    galleryImg.addEventListener('load', function () { gallerySpinner.classList.remove('is-visible'); });
+  }
   if (prevBtn) prevBtn.addEventListener('click', function () { stepGallery(-1); });
   if (nextBtn) nextBtn.addEventListener('click', function () { stepGallery(1); });
   if (galleryImg) galleryImg.addEventListener('click', function () {
